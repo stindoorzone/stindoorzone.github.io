@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You | ST Indoor Zone</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --dark:#05090c; --dark2:#0b1218; --dark3:#111a22;
+    --teal:#00c9a7; --gold:#c9a84c; --text:#e8eef0; --muted:#8fa3ab;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(0,201,167,0.16), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(201,168,76,0.14), transparent 45%),
+      var(--dark);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    border-bottom: 1px solid rgba(0,201,167,0.15);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', monospace; font-size: 1.3rem; font-weight: 900;
+    color: var(--teal); letter-spacing: 2px; text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 3.5rem 1.4rem 4rem; text-align: center; }
+
+  .check {
+    width: 120px; height: 120px; margin: 0 auto 1.6rem; position: relative;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,201,167,0.18), transparent 70%);
+    animation: pop 0.6s ease-out both;
+  }
+  .check svg { width: 100%; height: 100%; }
+  .check .ring { stroke: var(--gold); stroke-width: 3; fill: none; stroke-dasharray: 302; stroke-dashoffset: 302; animation: draw 0.9s 0.1s ease-out forwards; }
+  .check .tick { stroke: var(--teal); stroke-width: 6; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 70; stroke-dashoffset: 70; animation: draw 0.6s 0.8s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 900; line-height: 1.2; margin-bottom: 0.8rem;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hello { color: var(--muted); font-size: 1.15rem; margin-bottom: 2.2rem; }
+
+  .card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.45);
+    border-radius: 14px;
+    padding: 1.4rem;
+    text-align: left;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  }
+  .card h2 {
+    font-family: 'Orbitron', monospace; font-size: 0.8rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 0.9rem;
+  }
+  .rows div { display: flex; justify-content: space-between; gap: 14px; padding: 0.2rem 0; }
+  .rows .delivery { color: var(--gold); font-weight: 700; }
+  .rows .grand {
+    font-weight: 700; font-size: 1.25rem; color: var(--teal);
+    border-top: 1px solid rgba(255,255,255,0.12); margin-top: 8px; padding-top: 8px;
+  }
+  .pay-note { margin-top: 0.8rem; color: var(--muted); font-size: 0.95rem; }
+  .detail { display: grid; grid-template-columns: 90px 1fr; gap: 6px 12px; }
+  .detail dt { color: var(--muted); }
+  .detail dd { word-break: break-word; }
+
+  .steps { display: grid; gap: 0.9rem; }
+  .step { display: flex; gap: 0.9rem; align-items: flex-start; }
+  .step .n {
+    flex: none; width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(0,201,167,0.12); border: 1px solid var(--teal);
+    color: var(--teal); font-family: 'Orbitron', monospace; font-size: 0.8rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step p { color: var(--muted); }
+  .step b { color: var(--text); }
+
+  .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; margin: 1.8rem 0 2rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.95rem 1.8rem; border-radius: 4px; text-decoration: none;
+    font-family: 'Orbitron', monospace; font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s;
+  }
+  .btn-main { background: var(--teal); color: var(--dark); }
+  .btn-main:hover { background: #12e0bd; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,201,167,0.35); }
+  .btn-wa { background: #25D366; color: var(--dark); }
+  .btn-wa:hover { background: #2ee878; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,211,102,0.35); }
+
+  .email-note {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .email-note i { margin-right: 0.5rem; }
+
+  footer { border-top: 1px solid rgba(0,201,167,0.1); padding: 2.5rem 2rem; text-align: center; }
+  .footer-logo { font-family: 'Orbitron', monospace; font-size: 1.4rem; font-weight: 900; color: var(--teal); margin-bottom: 0.6rem; }
+  .footer-logo span { color: var(--gold); }
+  footer p { color: var(--muted); font-size: 0.9rem; }
+  .social-icons { display: flex; justify-content: center; gap: 14px; margin: 14px 0; }
+  .social-icons a {
+    width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .social-icons a:hover { background: var(--gold); color: var(--dark); }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.2rem; }
+    .detail { grid-template-columns: 1fr; gap: 0; }
+    .detail dd { margin-bottom: 0.6rem; }
+  }
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2383589625713476');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">ST INDOOR <span>ZONE</span></a>
+</nav>
+
+<main class="wrap">
+  <div class="check">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="ring" cx="50" cy="50" r="48"></circle>
+      <path class="tick" d="M30 52 L45 66 L71 36"></path>
+    </svg>
+  </div>
+
+  <h1>Thank you for ordering!</h1>
+  <p class="hello" id="hello">Your order has been received.</p>
+
+  <section class="card" id="orderBox">
+    <h2>Your order</h2>
+    <div class="rows">
+      <div id="items" style="display:block"></div>
+      <div><span>Subtotal</span><span id="subtotal"></span></div>
+      <div class="delivery"><span>Delivery charge</span><span id="delivery"></span></div>
+      <div class="grand"><span>Total to pay</span><span id="total"></span></div>
+    </div>
+    <p class="pay-note">Payment is Cash on Delivery. Please pay the total in cash when your order arrives.</p>
+    <h2 style="margin-top:1.3rem">Delivery details</h2>
+    <dl class="detail">
+      <dt>Name</dt><dd id="dName"></dd>
+      <dt>Phone</dt><dd id="dPhone"></dd>
+      <dt>Email</dt><dd id="dEmail"></dd>
+      <dt>Address</dt><dd id="dAddress"></dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>What happens next</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><p><b>We review your order.</b> Our team checks your items and delivery details.</p></div>
+      <div class="step"><div class="n">2</div><p><b>We confirm with you.</b> We will contact you to confirm everything.</p></div>
+      <div class="step"><div class="n">3</div><p><b>Delivery and payment.</b> Your order is delivered and you pay in cash on arrival.</p></div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <a class="btn btn-main" href="index.html"><i class="fa-solid fa-house"></i> Back to Home</a>
+    <a class="btn btn-wa" href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20just%20placed%20an%20order." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat with us</a>
+  </div>
+
+  <div class="email-note">
+    <i class="fa-solid fa-envelope"></i>We will send you an email after confirming your order within business hours.
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">ST INDOOR <span>ZONE</span></div>
+  <div class="social-icons">
+    <a href="https://www.facebook.com/share/1HRB2HBvdS/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/_st_indoor_zone" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://m.me/Stindoorzone" target="_blank" rel="noopener" aria-label="Messenger"><i class="fa-brands fa-facebook-messenger"></i></a>
+    <a href="https://wa.me/8801635990895" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+  <p>Chittagong, Bangladesh | stindoorzone@gmail.com</p>
+</footer>
+
+<script>
+(function () {
+  var o = null;
+  try { o = JSON.parse(sessionStorage.getItem('stOrder') || 'null'); } catch (e) {}
+
+  function set(id, t) { document.getElementById(id).textContent = t; }
+
+  if (!o) {
+    document.getElementById('orderBox').hidden = true;
+    return;
+  }
+
+  set('hello', 'Hi ' + o.name + ', your order has been received.');
+
+  var list = document.getElementById('items');
+  o.items.forEach(function (i) {
+    var row = document.createElement('div');
+    row.style.display = 'flex';
+    row.style.justifyContent = 'space-between';
+    row.style.gap = '14px';
+    var a = document.createElement('span'); a.textContent = i.name + ' \u00d7 ' + i.qty;
+    var b = document.createElement('span'); b.textContent = (i.price * i.qty) + ' BDT';
+    row.appendChild(a); row.appendChild(b); list.appendChild(row);
+  });
+
+  set('subtotal', o.subtotal + ' BDT');
+  set('delivery', o.delivery + ' BDT');
+  set('total', o.total + ' BDT');
+  set('dName', o.name);
+  set('dPhone', o.phone);
+  set('dEmail', o.email);
+  set('dAddress', o.address);
+
+  // count the order once, even if the page is refreshed
+  try {
+    if (sessionStorage.getItem('stOrderTracked') !== String(o.id)) {
+      if (window.fbq) fbq('track', 'Lead', { value: o.total, currency: 'BDT' });
+      sessionStorage.setItem('stOrderTracked', String(o.id));
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
