@@ -84,6 +84,23 @@
     align-items: center;
   }
   .detail-container + .detail-container { margin-top: 5rem; }
+  .gallery { position: relative; min-width: 0; }
+  .slider {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    border-radius: 12px; border: 1px solid rgba(0,201,167,0.15); scrollbar-width: none;
+  }
+  .slider::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; scroll-snap-align: center; }
+  .snav {
+    position: absolute; top: calc(50% - 12px); transform: translateY(-50%);
+    width: 40px; height: 40px; border-radius: 50%; border: none;
+    background: rgba(5,10,14,0.7); color: var(--teal); font-size: 26px; line-height: 1; cursor: pointer;
+  }
+  .snav.prev { left: 10px; }
+  .snav.next { right: 10px; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #33424b; border: none; cursor: pointer; padding: 0; transition: all 0.2s; }
+  .dot.on { background: var(--teal); width: 24px; border-radius: 6px; }
   .detail-photo {
     width: 100%;
     border-radius: 12px;
@@ -364,7 +381,18 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
 
   <!-- WATCH 1 -->
   <div class="detail-container">
-    <img src="rolexpepsi.jpg" alt="Rolex Edition" class="detail-photo" loading="lazy">
+    <div class="gallery">
+      <div class="slider">
+        <img src="rolexpepsi.jpg" alt="Rolex Edition" class="slide">
+        <img src="rolexpepsi-1.jpeg" alt="Rolex Edition photo 2" class="slide" onerror="this.remove()">
+        <img src="rolexpepsi-2.jpeg" alt="Rolex Edition photo 3" class="slide" onerror="this.remove()">
+        <img src="rolexpepsi-3.jpeg" alt="Rolex Edition photo 4" class="slide" onerror="this.remove()">
+        <img src="rolexpepsi-4.jpeg" alt="Rolex Edition photo 5" class="slide" onerror="this.remove()">
+      </div>
+      <button type="button" class="snav prev" aria-label="Previous photo">&#8249;</button>
+      <button type="button" class="snav next" aria-label="Next photo">&#8250;</button>
+      <div class="dots"></div>
+    </div>
     <div class="detail-info">
       <div class="detail-label">Watches</div>
       <h2>Rolex Edition</h2>
@@ -390,7 +418,18 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
 
   <!-- WATCH 2 -->
   <div class="detail-container">
-    <img src="rolexaura.jpg" alt="Aura Watch" class="detail-photo" loading="lazy">
+    <div class="gallery">
+      <div class="slider">
+        <img src="rolexaura.jpg" alt="Aura Watch" class="slide">
+        <img src="rolexaura-1.jpeg" alt="Aura Watch photo 2" class="slide" onerror="this.remove()">
+        <img src="rolexaura-2.jpeg" alt="Aura Watch photo 3" class="slide" onerror="this.remove()">
+        <img src="rolexaura-3.jpeg" alt="Aura Watch photo 4" class="slide" onerror="this.remove()">
+        <img src="rolexaura-4.jpeg" alt="Aura Watch photo 5" class="slide" onerror="this.remove()">
+      </div>
+      <button type="button" class="snav prev" aria-label="Previous photo">&#8249;</button>
+      <button type="button" class="snav next" aria-label="Next photo">&#8250;</button>
+      <div class="dots"></div>
+    </div>
     <div class="detail-info">
       <div class="detail-label">Watches</div>
       <h2>Aura Watch</h2>
@@ -416,7 +455,18 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
 
   <!-- WATCH 3 -->
   <div class="detail-container">
-    <img src="hublotchain.jpg" alt="Chain Strap Watch" class="detail-photo" loading="lazy">
+    <div class="gallery">
+      <div class="slider">
+        <img src="hublotchain.jpg" alt="Hublot Spider Dial" class="slide">
+        <img src="hublotchain-1.jpeg" alt="Hublot Spider Dial photo 2" class="slide" onerror="this.remove()">
+        <img src="hublotchain-2.jpeg" alt="Hublot Spider Dial photo 3" class="slide" onerror="this.remove()">
+        <img src="hublotchain-3.jpeg" alt="Hublot Spider Dial photo 4" class="slide" onerror="this.remove()">
+        <img src="hublotchain-4.jpeg" alt="Hublot Spider Dial photo 5" class="slide" onerror="this.remove()">
+      </div>
+      <button type="button" class="snav prev" aria-label="Previous photo">&#8249;</button>
+      <button type="button" class="snav next" aria-label="Next photo">&#8250;</button>
+      <div class="dots"></div>
+    </div>
     <div class="detail-info">
       <div class="detail-label">Watches</div>
       <h2>Hublot Spider Dial</h2>
@@ -434,6 +484,43 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
         <a class="order-btn" target="_blank" rel="noopener"
            onclick="window.fbq&&fbq('track','Lead')"
            href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Hublot%20Spider%20Dial%20(950%20BDT).">
+          Order via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WATCH 4 -->
+  <div class="detail-container">
+    <div class="gallery">
+      <div class="slider">
+        <img src="poedagar930.jpeg" alt="Poedagar Watch" class="slide">
+        <img src="poedagar930-1.jpeg" alt="Poedagar Watch photo 2" class="slide" onerror="this.remove()">
+        <img src="poedagar930-2.jpeg" alt="Poedagar Watch photo 3" class="slide" onerror="this.remove()">
+        <img src="poedagar930-3.jpeg" alt="Poedagar Watch photo 4" class="slide" onerror="this.remove()">
+        <img src="poedagar930-4.jpeg" alt="Poedagar Watch photo 5" class="slide" onerror="this.remove()">
+      </div>
+      <button type="button" class="snav prev" aria-label="Previous photo">&#8249;</button>
+      <button type="button" class="snav next" aria-label="Next photo">&#8250;</button>
+      <div class="dots"></div>
+    </div>
+    <div class="detail-info">
+      <div class="detail-label">Watches</div>
+      <h2>Poedagar Watch</h2>
+      <div class="detail-price">600 BDT</div>
+      <p class="desc">A stylish Poedagar wristwatch for everyday and formal wear.</p>
+      <ul class="detail-features">
+        <li>Stylish stainless steel body</li>
+        <li>1 year machine warranty</li>
+        <li>Get a Premium box, Chain cutter and extra Battery</li>
+        <li>Delivery available in your area</li>
+        <li>Order and confirm easily on WhatsApp</li>
+      </ul>
+      <div class="btn-row">
+        <button type="button" class="order-btn cart-btn add-cart" data-product="Poedagar Watch" data-price="930">Add to Cart</button>
+        <a class="order-btn" target="_blank" rel="noopener"
+           onclick="window.fbq&&fbq('track','Lead')"
+           href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Poedagar%20Watch%20(930%20BDT).">
           Order via WhatsApp
         </a>
       </div>
@@ -610,6 +697,37 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
 
   render();
 })();
+</script>
+<script>
+// photo slider: arrows, dots and swipe
+document.querySelectorAll('.gallery').forEach(function (g) {
+  var slider = g.querySelector('.slider'), dots = g.querySelector('.dots');
+  var prev = g.querySelector('.prev'), next = g.querySelector('.next');
+  function mark() {
+    var i = Math.round(slider.scrollLeft / slider.clientWidth);
+    Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+  }
+  function build() {
+    var n = slider.children.length;
+    dots.innerHTML = '';
+    var show = n > 1 ? '' : 'none';
+    dots.style.display = show; prev.style.display = show; next.style.display = show;
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        var d = document.createElement('button');
+        d.type = 'button'; d.className = 'dot'; d.setAttribute('aria-label', 'Photo ' + (i + 1));
+        d.addEventListener('click', function () { slider.scrollTo({ left: i * slider.clientWidth }); });
+        dots.appendChild(d);
+      })(i);
+    }
+    mark();
+  }
+  slider.addEventListener('scroll', mark);
+  prev.addEventListener('click', function () { slider.scrollBy({ left: -slider.clientWidth }); });
+  next.addEventListener('click', function () { slider.scrollBy({ left: slider.clientWidth }); });
+  new MutationObserver(build).observe(slider, { childList: true });
+  build();
+});
 </script>
 <script src="st-chatbot.js" defer></script>
 </body>
