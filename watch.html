@@ -196,6 +196,15 @@
   .cart-btn { background: var(--teal); color: var(--dark); }
   .cart-btn:hover { background: #12e0bd; box-shadow: 0 10px 30px rgba(0,201,167,0.35); }
 
+  /* Colour choice box */
+  .color-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .color-opt {
+    flex: 1 1 100px; max-width: 130px; padding: 6px; border-radius: 8px; cursor: pointer;
+    background: var(--dark); border: 2px solid #33424b; color: var(--text); font: inherit; font-weight: 700;
+  }
+  .color-opt:hover { border-color: var(--teal); }
+  .color-opt img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 5px; }
+
   /* Cart bar, cart panel, checkout form */
   .cart-bar {
     position: fixed;
@@ -406,7 +415,7 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
         <li>Order and confirm easily on WhatsApp</li>
       </ul>
       <div class="btn-row">
-        <button type="button" class="order-btn cart-btn add-cart" data-product="Rolex Edition" data-price="1000">Add to Cart</button>
+        <button type="button" class="order-btn cart-btn add-cart" data-product="Rolex Edition" data-price="1000" data-colors="Blue-Red=rolexpepsi.jpg|Black-Blue=rolexpepsi-1.jpeg|Black-Green=rolexpepsi-2.jpeg">Add to Cart</button>
         <a class="order-btn" target="_blank" rel="noopener"
            onclick="window.fbq&&fbq('track','Lead')"
            href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Rolex%20Edition%20(1000%20BDT).">
@@ -436,14 +445,14 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
       <div class="detail-price">400 BDT</div>
       <p class="desc">Clean dial and a polished finish with lightweight body. Easy to wear with formal or casual outfits.</p>
       <ul class="detail-features">
-        <li>Clean, classic dial</li>
+        <li>Clean, classic dial with Butterfly lock</li>
         <li>1 year machine warranty</li>
         <li>Get a Premium box, Chain cutter and extra Battery</li>
         <li>Delivery available in your area</li>
         <li>Order and confirm easily on WhatsApp</li>
       </ul>
       <div class="btn-row">
-        <button type="button" class="order-btn cart-btn add-cart" data-product="Aura Watch" data-price="400">Add to Cart</button>
+        <button type="button" class="order-btn cart-btn add-cart" data-product="Aura Watch" data-price="400" data-colors="White=rolexaura.jpg|Black=rolexaura-1.jpeg">Add to Cart</button>
         <a class="order-btn" target="_blank" rel="noopener"
            onclick="window.fbq&&fbq('track','Lead')"
            href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Aura%20Watch%20(400%20BDT).">
@@ -471,7 +480,7 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
       <div class="detail-label">Watches</div>
       <h2>Hublot Spider Dial</h2>
       <div class="detail-price">950 BDT</div>
-      <p class="desc">Bold chain-style strap with a statement dial. Made to stand out.</p>
+      <p class="desc">Bold chain-style strap with a statement dial and Butterfly lock. Made to stand out.</p>
       <ul class="detail-features">
         <li>Chain-style strap with a statement dial</li>
         <li>1 year machine warranty</li>
@@ -480,7 +489,7 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
         <li>Order and confirm easily on WhatsApp</li>
       </ul>
       <div class="btn-row">
-        <button type="button" class="order-btn cart-btn add-cart" data-product="Hublot Spider Dial" data-price="950">Add to Cart</button>
+        <button type="button" class="order-btn cart-btn add-cart" data-product="Hublot Spider Dial" data-price="950" data-colors="Black=hublotchain-1.jpeg|White=hublotchain-2.jpeg">Add to Cart</button>
         <a class="order-btn" target="_blank" rel="noopener"
            onclick="window.fbq&&fbq('track','Lead')"
            href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Hublot%20Spider%20Dial%20(950%20BDT).">
@@ -510,17 +519,17 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
       <div class="detail-price">600 BDT</div>
       <p class="desc">A stylish Poedagar wristwatch for everyday and formal wear.</p>
       <ul class="detail-features">
-        <li>Stylish stainless steel body</li>
+        <li>Stylish stainless steel body with Butterfly lock</li>
         <li>1 year machine warranty</li>
         <li>Get a Premium box, Chain cutter and extra Battery</li>
         <li>Delivery available in your area</li>
         <li>Order and confirm easily on WhatsApp</li>
       </ul>
       <div class="btn-row">
-        <button type="button" class="order-btn cart-btn add-cart" data-product="Poedagar Watch" data-price="930">Add to Cart</button>
+        <button type="button" class="order-btn cart-btn add-cart" data-product="Poedagar Watch" data-price="600">Add to Cart</button>
         <a class="order-btn" target="_blank" rel="noopener"
            onclick="window.fbq&&fbq('track','Lead')"
-           href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Poedagar%20Watch%20(930%20BDT).">
+           href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Poedagar%20Watch%20(600%20BDT).">
           Order via WhatsApp
         </a>
       </div>
@@ -542,6 +551,16 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
 
 <!-- Cart bar (appears after the first item is added) -->
 <button type="button" id="cartBar" class="cart-bar" hidden>&#128722; View Cart (<span id="cartCount">0</span>)</button>
+
+<!-- Colour choice -->
+<div id="colorPanel" class="overlay" hidden>
+  <div class="panel">
+    <h3>Choose your colour</h3>
+    <p id="colorProduct"></p>
+    <div id="colorList" class="color-list"></div>
+    <button type="button" id="colorClose" class="ghost-btn">Cancel</button>
+  </div>
+</div>
 
 <!-- Cart panel -->
 <div id="cartPanel" class="overlay" hidden>
@@ -584,8 +603,20 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
   // keep saved cart in sync with the prices on this page
   var prices = {};
   document.querySelectorAll('.add-cart').forEach(function (b) { prices[b.dataset.product] = +b.dataset.price; });
-  cart = cart.filter(function (i) { return prices[i.name] !== undefined && i.qty > 0; })
-             .map(function (i) { i.price = prices[i.name]; return i; });
+  var colours = {};
+  document.querySelectorAll('.add-cart').forEach(function (b) {
+    if (b.dataset.colors) colours[b.dataset.product] = b.dataset.colors.split('|').map(function (c) {
+      var p = c.split('=');
+      return { name: p[0], photo: p[1] };
+    });
+  });
+  // drop saved items that have no valid colour
+  cart = cart.filter(function (i) {
+               var n = i.base || i.name, list = colours[n];
+               return prices[n] !== undefined && i.qty > 0 &&
+                 (!list || list.some(function (c) { return i.name === n + ' - ' + c.name; }));
+             })
+             .map(function (i) { i.price = prices[i.base || i.name]; return i; });
 
   var cartBar = document.getElementById('cartBar');
   var cartPanel = document.getElementById('cartPanel');
@@ -625,14 +656,49 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
     if (!cart.length) cartPanel.hidden = true;
   }
 
+  var colorPanel = document.getElementById('colorPanel');
+  function askColour(product, done) {
+    var list = document.getElementById('colorList');
+    list.innerHTML = '';
+    document.getElementById('colorProduct').textContent = product;
+    colours[product].forEach(function (c) {
+      var o = document.createElement('button');
+      o.type = 'button'; o.className = 'color-opt';
+      var img = document.createElement('img');
+      img.src = c.photo; img.alt = '';
+      img.onerror = function () { img.remove(); };
+      o.append(img, c.name);
+      o.addEventListener('click', function () { colorPanel.hidden = true; done(c.name); });
+      list.appendChild(o);
+    });
+    colorPanel.hidden = false;
+  }
+  document.getElementById('colorClose').addEventListener('click', function () { colorPanel.hidden = true; });
+
+  function addToCart(b, colour) {
+    var product = b.dataset.product;
+    var name = colour ? product + ' - ' + colour : product;
+    var f = cart.find(function (i) { return i.name === name; });
+    if (f) { f.qty++; } else { cart.push({ name: name, base: product, price: +b.dataset.price, qty: 1 }); }
+    save(); render();
+    if (window.fbq) fbq('track', 'AddToCart', { content_name: name, value: +b.dataset.price, currency: 'BDT' });
+    b.textContent = 'Added \u2713';
+    setTimeout(function () { b.textContent = 'Add to Cart'; }, 1000);
+  }
+
   document.querySelectorAll('.add-cart').forEach(function (b) {
+    var product = b.dataset.product;
     b.addEventListener('click', function () {
-      var f = cart.find(function (i) { return i.name === b.dataset.product; });
-      if (f) { f.qty++; } else { cart.push({ name: b.dataset.product, price: +b.dataset.price, qty: 1 }); }
-      save(); render();
-      if (window.fbq) fbq('track', 'AddToCart', { content_name: b.dataset.product, value: +b.dataset.price, currency: 'BDT' });
-      var t = b.textContent; b.textContent = 'Added \u2713';
-      setTimeout(function () { b.textContent = t; }, 1000);
+      if (!colours[product]) return addToCart(b);
+      askColour(product, function (colour) { addToCart(b, colour); });
+    });
+    // WhatsApp orders ask for the colour too
+    var link = b.parentNode.querySelector('a.order-btn');
+    if (colours[product]) link.addEventListener('click', function (e) {
+      e.preventDefault();
+      askColour(product, function (colour) {
+        window.open(link.href + encodeURIComponent(' Colour: ' + colour), '_blank', 'noopener');
+      });
     });
   });
 
