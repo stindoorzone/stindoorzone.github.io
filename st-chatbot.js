@@ -6,7 +6,8 @@
   "use strict";
 
   var CONFIG = {
-    webhookUrl: "https://stindoorzone.app.n8n.cloud/webhook/st-chat",
+    faqUrl: "faq.json", // your questions and answers live in this file
+    contactLine: "For more details please contact with us.",
     whatsappNumber: "8801635990895", // country code + number, no + or spaces
     messengerUrl: "https://m.me/Stindoorzone",
     shopName: "ST Indoor Zone",
@@ -14,9 +15,8 @@
     greeting: "Hi! Welcome to ST Indoor Zone. Ask me about products, payment, or delivery.",
     quickReplies: ["Watch price", "Payment options", "Delivery", "I want to order"],
     topOffset: 80, // px from the top of the screen; set 16 if nothing is in the corner
-    minGapMs: 1500,
-    maxLen: 500,
-    timeoutMs: 25000
+    minGapMs: 600,
+    maxLen: 500
   };
 
   var sessionId = (function () {
@@ -163,6 +163,48 @@
     $("stc-chips").appendChild(b);
   });
 
+  // ---- FAQ: load faq.json and find the best matching answer ----
+  var DEFAULT_FALLBACK = "Sorry, I don't have an answer for that.";
+  var faqPromise = null;
+
+  function loadFaq() {
+    if (!faqPromise) {
+      faqPromise = fetch(CONFIG.faqUrl, { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw new Error("bad status"); return r.json(); })
+        .then(function (d) {
+          if (Array.isArray(d)) d = { entries: d };
+          return { entries: d.entries || [], fallback: d.fallback || DEFAULT_FALLBACK };
+        })
+        .catch(function () {
+          faqPromise = null; // try again on the next message
+          return { entries: [], fallback: DEFAULT_FALLBACK };
+        });
+    }
+    return faqPromise;
+  }
+
+  function norm(t) {
+    return " " + String(t).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, " ").trim() + " ";
+  }
+
+  // Whole-word / whole-phrase match. Longer keywords score higher, so a
+  // specific word like "titan classic" beats a general one like "price".
+  // Product entries carry a "weight" so "colour of rolex" shows the Rolex answer.
+  // On a tie, the entry that comes first in faq.json wins.
+  function findAnswer(faq, text) {
+    var q = norm(text), best = null, bestScore = 0;
+    faq.entries.forEach(function (e) {
+      var score = 0;
+      (e.keywords || []).forEach(function (k) {
+        var nk = norm(k);
+        if (nk.trim() && q.indexOf(nk) !== -1) score += nk.trim().length;
+      });
+      if (score > 0) score += (e.weight || 0); // optional "weight" in faq.json boosts an entry
+      if (score > bestScore) { bestScore = score; best = e; }
+    });
+    return best;
+  }
+
   function send(text) {
     text = (text || "").trim();
     if (!text || busy) return;
@@ -170,44 +212,25 @@
     if (now - lastSent < CONFIG.minGapMs) return;
     lastSent = now;
     busy = true;
-    addMsg(text.slice(0, CONFIG.maxLen), "user");
+    text = text.slice(0, CONFIG.maxLen);
+    addMsg(text, "user");
     input.value = "";
     $("stc-chips").style.display = "none";
     clearButtons();
     var typing = addMsg("...", "bot");
 
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, CONFIG.timeoutMs);
-
-    fetch(CONFIG.webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sessionId: sessionId, message: text.slice(0, CONFIG.maxLen), page: location.pathname }),
-      signal: ctrl.signal
-    })
-      .then(function (r) {
-        if (!r.ok) throw new Error("bad status");
-        return r.json();
-      })
-      .then(function (data) {
-        var reply = String(data.reply || "").trim();
-        var handoff = reply.indexOf("[[WHATSAPP]]") !== -1;
-        reply = reply.replace("[[WHATSAPP]]", "").trim();
-        typing.textContent = reply || "Sorry, I couldn\u2019t get that. Try again or message us on WhatsApp.";
-        if (data.image) addImage(String(data.image));
-        if (handoff || data.whatsapp) { addWhatsApp(data.whatsappText); addMessenger(); }
-        if (Array.isArray(data.buttons) && data.buttons.length) addButtons(data.buttons);
-      })
-      .catch(function () {
-        typing.textContent = "Couldn\u2019t reach the assistant right now. Message us on WhatsApp or Messenger instead.";
-        addWhatsApp();
+    loadFaq().then(function (faq) {
+      var hit = findAnswer(faq, text);
+      var reply = hit ? hit.answer : faq.fallback;
+      setTimeout(function () {
+        // every reply ends with the contact line, then WhatsApp and Messenger buttons
+        typing.textContent = reply + "\n\n" + CONFIG.contactLine;
+        addWhatsApp("Hi " + CONFIG.shopName + ", " + text);
         addMessenger();
-      })
-      .finally(function () {
-        clearTimeout(timer);
         busy = false;
         msgs.scrollTop = msgs.scrollHeight;
-      });
+      }, 450);
+    });
   }
 
   $("stc-btn").addEventListener("click", function () { toggle(!panel.classList.contains("open")); });
