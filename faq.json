@@ -1,0 +1,731 @@
+{
+  "fallback": "Sorry, I don't have an answer for that.",
+  "entries": [
+    {
+      "category": "Products",
+      "question": "Do you have a Rolex Edition watch? / Rolex price",
+      "keywords": [
+        "rolex",
+        "pepsi",
+        "rolex edition",
+        "rolexpepsi"
+      ],
+      "answer": "Rolex Edition costs 1000 BDT. It has a steel body with a bold red and blue bezel, a sporty look for everyday wear. Colours: Blue-Red, Black-Blue and Black-Green. It comes with a 1 year machine warranty, a premium box, a chain cutter and an extra battery.",
+      "weight": 10
+    },
+    {
+      "category": "Products",
+      "question": "Tell me about the Aura Watch / Aura price",
+      "keywords": [
+        "aura",
+        "aura watch",
+        "rolexaura"
+      ],
+      "answer": "Aura Watch costs 400 BDT. It has a clean, classic dial and a lightweight body, easy to wear with formal or casual outfits. Colours: White and Black. It comes with a 1 year machine warranty, a premium box, a chain cutter and an extra battery.",
+      "weight": 10
+    },
+    {
+      "category": "Products",
+      "question": "Tell me about the Hublot Spider Dial",
+      "keywords": [
+        "spider",
+        "spider dial",
+        "hublot spider",
+        "chain strap",
+        "hublotchain"
+      ],
+      "answer": "Hublot Spider Dial costs 950 BDT. It has a chain-style strap and a statement dial. Colours: Black and Option 2. It comes with a 1 year machine warranty, a premium box, a chain cutter and an extra battery.",
+      "needs_check": true,
+      "weight": 10
+    },
+    {
+      "category": "Products",
+      "question": "Tell me about Hublot Classic Fusion",
+      "keywords": [
+        "fusion",
+        "classic fusion",
+        "hublot classic",
+        "hublotbelt",
+        "hublot belt"
+      ],
+      "answer": "Hublot Classic Fusion costs 950 BDT. It is a stylish watch for everyday and formal wear. Colours: Black and Brown. It comes with a 1 year machine warranty, a premium box, a chain cutter and an extra battery.",
+      "weight": 10
+    },
+    {
+      "category": "Products",
+      "question": "Do you have Hublot watches?",
+      "keywords": [
+        "hublot",
+        "hoblot"
+      ],
+      "answer": "We have two Hublot-style watches: Hublot Spider Dial (950 BDT, chain-style strap) and Hublot Classic Fusion (950 BDT, colours Black and Brown). Ask me about either one by name, or see them on our Watches page.",
+      "weight": 5
+    },
+    {
+      "category": "Products",
+      "question": "Tell me about the Poedagar watch",
+      "keywords": [
+        "poedagar",
+        "poedagar watch",
+        "poedagar930"
+      ],
+      "answer": "Poedagar Watch costs 600 BDT. It has a stylish stainless steel body for everyday and formal wear. It comes with a 1 year machine warranty, a premium box, a chain cutter and an extra battery.",
+      "weight": 10
+    },
+    {
+      "category": "Products",
+      "question": "Tell me about Titan Classic",
+      "keywords": [
+        "titan",
+        "titan classic",
+        "titanbelt",
+        "titan belt"
+      ],
+      "answer": "Titan Classic costs 480 BDT. It is a stylish watch for everyday and formal wear. Colours: Grey and Black. It comes with a 1 year machine warranty, a premium box, a chain cutter and an extra battery.",
+      "weight": 10
+    },
+    {
+      "category": "Products",
+      "question": "What watches do you have? / Price list",
+      "keywords": [
+        "watches",
+        "all watches",
+        "price list",
+        "catalog",
+        "catalogue",
+        "collection",
+        "what do you have",
+        "what do you sell",
+        "product list",
+        "dam",
+        "dam koto",
+        "koto",
+        "price",
+        "prices",
+        "watch price",
+        "rate",
+        "how much"
+      ],
+      "answer": "Our watches: Rolex Edition 1000 BDT, Aura Watch 400 BDT, Hublot Spider Dial 950 BDT, Hublot Classic Fusion 950 BDT, Poedagar Watch 600 BDT, Titan Classic 480 BDT. Delivery is 120 BDT for the whole order. Tell me a watch name for more details."
+    },
+    {
+      "category": "Products",
+      "question": "What is your cheapest watch?",
+      "keywords": [
+        "cheapest",
+        "lowest price",
+        "low price",
+        "budget",
+        "affordable",
+        "sasta",
+        "kom dam"
+      ],
+      "answer": "Our lowest-priced watch is Aura Watch at 400 BDT, followed by Titan Classic at 480 BDT and Poedagar Watch at 600 BDT."
+    },
+    {
+      "category": "Products",
+      "question": "What is your most expensive watch?",
+      "keywords": [
+        "expensive",
+        "highest price",
+        "best watch",
+        "premium watch"
+      ],
+      "answer": "Our highest-priced watches are Rolex Edition at 1000 BDT, then Hublot Spider Dial and Hublot Classic Fusion at 950 BDT each."
+    },
+    {
+      "category": "Products",
+      "question": "Which watch suits most formal wear?",
+      "keywords": [
+        "formal",
+        "most formal",
+        "suits most formal",
+        "what suits formal",
+        "office",
+        "suit",
+        "dress watch",
+        "professional",
+        "meeting",
+        "wedding",
+        "party"
+      ],
+      "answer": "For formal wear, we recommend Hublot Classic Fusion (belt strap, 950 BDT), Hublot Spider Dial (chain strap, 950 BDT), Titan Classic (480 BDT) and Poedagar Watch (600 BDT). Tell me your budget and I can suggest one.",
+      "weight": 5
+    },
+    {
+      "category": "Products",
+      "question": "Which watch is best for sporty / casual wear?",
+      "keywords": [
+        "sporty",
+        "sport",
+        "casual",
+        "everyday",
+        "daily use",
+        "gym"
+      ],
+      "answer": "Rolex Edition has a sporty look with a bold two-tone bezel and steel body, good for everyday wear."
+    },
+    {
+      "category": "Products",
+      "question": "Which watch is good as a gift?",
+      "keywords": [
+        "gift",
+        "present",
+        "birthday",
+        "anniversary",
+        "eid",
+        "surprise"
+      ],
+      "answer": "Every watch comes in a premium box, so any of them makes a nice gift. Tell me your budget and who it is for, and I can suggest one."
+    },
+    {
+      "category": "Products",
+      "question": "Do you sell watches for women / ladies?",
+      "keywords": [
+        "women",
+        "woman",
+        "ladies",
+        "lady",
+        "female",
+        "girl",
+        "girls",
+        "her"
+      ],
+      "answer": "Our current watches are listed on the Watches page. For ladies' watches, please message us on WhatsApp to ask what is available.",
+      "needs_check": true
+    },
+    {
+      "category": "Products",
+      "question": "Do you sell watches for men?",
+      "keywords": [
+        "men",
+        "man",
+        "gents",
+        "male",
+        "boys",
+        "him"
+      ],
+      "answer": "Yes, all the watches on our Watches page are suitable for men. Ask me about any of them by name.",
+      "needs_check": true
+    },
+    {
+      "category": "Colours",
+      "question": "What colours are available?",
+      "keywords": [
+        "colour",
+        "color",
+        "colours",
+        "colors",
+        "which colour",
+        "kon color",
+        "rong",
+        "rang"
+      ],
+      "answer": "Colours by watch: Rolex Edition: Blue-Red, Black-Blue, Black-Green. Aura Watch: White, Black. Hublot Spider Dial: Black and Option 2. Hublot Classic Fusion: Black, Brown. Titan Classic: Grey, Black. Poedagar Watch has one design. You choose the colour when you add to cart or order on WhatsApp.",
+      "needs_check": true
+    },
+    {
+      "category": "Colours",
+      "question": "How do I choose a colour?",
+      "keywords": [
+        "choose colour",
+        "select colour",
+        "pick colour",
+        "change colour",
+        "colour choice"
+      ],
+      "answer": "When you tap Add to Cart or Order via WhatsApp on a watch that has colours, a box opens with the colour options. Choose one and it goes into your order."
+    },
+    {
+      "category": "Colours",
+      "question": "Can I get a colour that is not shown?",
+      "keywords": [
+        "other colour",
+        "another colour",
+        "different colour",
+        "not shown",
+        "custom colour"
+      ],
+      "answer": "We can only sell the colours shown on the page. If you want something else, message us on WhatsApp and we will tell you if it is available."
+    },
+    {
+      "category": "Ordering and payment",
+      "question": "How do I order?",
+      "keywords": [
+        "order",
+        "how to order",
+        "how can i order",
+        "buy",
+        "purchase",
+        "kinbo",
+        "kivabe order",
+        "kemne order"
+      ],
+      "answer": "To order: open the Watches page, tap Add to Cart, choose a colour if asked, then tap View Cart, Proceed to Order and enter your name, phone, email and full address. You can also order directly on WhatsApp: https://wa.me/8801635990895"
+    },
+    {
+      "category": "Ordering and payment",
+      "question": "Can I order on WhatsApp?",
+      "keywords": [
+        "whatsapp",
+        "what's app",
+        "wa",
+        "whatsapp order"
+      ],
+      "answer": "Yes. Tap Order via WhatsApp on any watch, or message us at https://wa.me/8801635990895 and we will confirm your order."
+    },
+    {
+      "category": "Ordering and payment",
+      "question": "Can I order on Facebook / Messenger / Instagram?",
+      "keywords": [
+        "facebook",
+        "messenger",
+        "instagram",
+        "fb",
+        "insta",
+        "page"
+      ],
+      "answer": "Yes. You can message us on Messenger (https://m.me/Stindoorzone), Instagram (@_st_indoor_zone) or WhatsApp (https://wa.me/8801635990895)."
+    },
+    {
+      "category": "Ordering and payment",
+      "question": "Do you have Cash on Delivery?",
+      "keywords": [
+        "cash on delivery",
+        "cod",
+        "pay on delivery",
+        "payment",
+        "pay",
+        "cash",
+        "taka dibo"
+      ],
+      "answer": "Yes. Pay the full amount in cash when you receive your order."
+    },
+    {
+      "category": "Ordering and payment",
+      "question": "Is there any discount or promo code?",
+      "keywords": [
+        "discount",
+        "discounts",
+        "offer",
+        "offers",
+        "promo",
+        "promo code",
+        "coupon",
+        "voucher",
+        "sale",
+        "deal",
+        "last price",
+        "best price",
+        "final price",
+        "price cut",
+        "less price",
+        "koto kom",
+        "dam kom"
+      ],
+      "answer": "Please message us to check if any promo code or discount is available.",
+      "weight": 10
+    },
+    {
+      "category": "Ordering and payment",
+      "question": "Can I pay with bKash / Nagad / card?",
+      "keywords": [
+        "bkash",
+        "nagad",
+        "rocket",
+        "card",
+        "online payment",
+        "mobile banking",
+        "upay"
+      ],
+      "answer": "Our website checkout is Cash on Delivery. For other payment options, please message us on WhatsApp.",
+      "needs_check": true
+    },
+    {
+      "category": "Ordering and payment",
+      "question": "Do I need to pay in advance?",
+      "keywords": [
+        "advance",
+        "pay first",
+        "prepay",
+        "booking money",
+        "token"
+      ],
+      "answer": "No advance is needed on the website. You pay the full amount in cash on delivery.",
+      "needs_check": true
+    },
+    {
+      "category": "Ordering and payment",
+      "question": "Can I order more than one watch?",
+      "keywords": [
+        "multiple",
+        "more than one",
+        "two watches",
+        "2 watches",
+        "bulk",
+        "many",
+        "combo"
+      ],
+      "answer": "Yes. Add as many watches as you like to the cart. Delivery is 120 BDT for the whole order, not per watch."
+    },
+    {
+      "category": "Ordering and payment",
+      "question": "How will I know my order is confirmed?",
+      "keywords": [
+        "confirm",
+        "confirmation",
+        "confirmed",
+        "order status",
+        "email",
+        "after order"
+      ],
+      "answer": "After you place an order, you see a confirmation page. We also email you after confirming the order within business hours."
+    },
+    {
+      "category": "Ordering and payment",
+      "question": "Can I cancel or change my order?",
+      "keywords": [
+        "cancel",
+        "change order",
+        "edit order",
+        "modify",
+        "wrong order",
+        "wrong colour"
+      ],
+      "answer": "Please message us on WhatsApp as soon as possible with your name and phone number, and we will help change or cancel it before it ships.",
+      "needs_check": true
+    },
+    {
+      "category": "Ordering and payment",
+      "question": "I placed an order but got no reply",
+      "keywords": [
+        "no reply",
+        "no response",
+        "not received call",
+        "no call",
+        "waiting",
+        "still waiting",
+        "order problem"
+      ],
+      "answer": "Sorry for the wait. We confirm orders within business hours (Saturday to Thursday, 10 AM to 9 PM). If it has been longer, please message us on WhatsApp at https://wa.me/8801635990895 with your name and phone number."
+    },
+    {
+      "category": "Delivery",
+      "question": "What is the delivery charge?",
+      "keywords": [
+        "delivery charge",
+        "delivery fee",
+        "delivery cost",
+        "shipping charge",
+        "shipping cost",
+        "charge",
+        "courier charge",
+        "delivery"
+      ],
+      "answer": "Delivery charge is 120 BDT for the whole order, whether you buy one watch or several."
+    },
+    {
+      "category": "Delivery",
+      "question": "Do you deliver all over Bangladesh?",
+      "keywords": [
+        "all over bangladesh",
+        "outside dhaka",
+        "outside chittagong",
+        "district",
+        "upazila",
+        "village",
+        "dhaka",
+        "sylhet",
+        "khulna",
+        "rajshahi",
+        "barisal",
+        "rangpur",
+        "cumilla",
+        "cox",
+        "deliver"
+      ],
+      "answer": "Yes, we deliver all over Bangladesh."
+    },
+    {
+      "category": "Delivery",
+      "question": "How many days does delivery take?",
+      "keywords": [
+        "how long",
+        "how many days",
+        "delivery time",
+        "when will i get",
+        "arrive",
+        "kobe pabo",
+        "koto din",
+        "time"
+      ],
+      "answer": "Delivery time depends on your location. Please message us on WhatsApp with your area and we will tell you the expected time.",
+      "needs_check": true
+    },
+    {
+      "category": "Delivery",
+      "question": "Can I track my order?",
+      "keywords": [
+        "track",
+        "tracking",
+        "where is my order",
+        "parcel",
+        "courier"
+      ],
+      "answer": "Please message us on WhatsApp with your name and phone number and we will tell you where your order is.",
+      "needs_check": true
+    },
+    {
+      "category": "Delivery",
+      "question": "Can I check the watch before paying?",
+      "keywords": [
+        "check before",
+        "open parcel",
+        "open box",
+        "see before paying",
+        "inspect"
+      ],
+      "answer": "Please message us on WhatsApp to ask about our parcel-opening policy before you order.",
+      "needs_check": true
+    },
+    {
+      "category": "Warranty and support",
+      "question": "Is there a warranty?",
+      "keywords": [
+        "warranty",
+        "guarantee",
+        "guaranty",
+        "waranty"
+      ],
+      "answer": "Every watch comes with a 1 year machine warranty."
+    },
+    {
+      "category": "Warranty and support",
+      "question": "What does the warranty cover?",
+      "keywords": [
+        "warranty cover",
+        "what is covered",
+        "covered",
+        "machine warranty",
+        "machine problem"
+      ],
+      "answer": "The warranty is a 1 year machine warranty, which covers the watch machine. For details of what is and is not covered, please message us on WhatsApp.",
+      "needs_check": true
+    },
+    {
+      "category": "Warranty and support",
+      "question": "What comes in the box?",
+      "keywords": [
+        "box",
+        "what comes",
+        "included",
+        "inside the box",
+        "free",
+        "accessories",
+        "extra"
+      ],
+      "answer": "Each watch comes with a premium box, a chain cutter (to adjust the strap) and an extra battery."
+    },
+    {
+      "category": "Warranty and support",
+      "question": "Can I return or exchange the watch?",
+      "keywords": [
+        "return",
+        "exchange",
+        "refund",
+        "replace",
+        "replacement",
+        "money back",
+        "wrong product",
+        "damaged",
+        "defect"
+      ],
+      "answer": "If you have a problem with your watch, message us on WhatsApp (https://wa.me/8801635990895) with your name, phone number and a photo, and we will help you.",
+      "needs_check": true
+    },
+    {
+      "category": "Warranty and support",
+      "question": "My watch stopped working / needs service",
+      "keywords": [
+        "stopped",
+        "not working",
+        "battery",
+        "repair",
+        "service",
+        "broken",
+        "problem with watch"
+      ],
+      "answer": "Sorry about that. Please message us on WhatsApp with your name, phone number and a photo or video, and we will help. Your watch has a 1 year machine warranty.",
+      "needs_check": true
+    },
+    {
+      "category": "Warranty and support",
+      "question": "How do I adjust the strap?",
+      "keywords": [
+        "strap",
+        "adjust",
+        "size",
+        "chain cutter",
+        "link",
+        "too big",
+        "resize",
+        "wrist"
+      ],
+      "answer": "A chain cutter comes in the box so you can remove links and fit the strap to your wrist."
+    },
+    {
+      "category": "Warranty and support",
+      "question": "Is the watch waterproof?",
+      "keywords": [
+        "waterproof",
+        "water resistant",
+        "water proof",
+        "swim",
+        "shower",
+        "rain"
+      ],
+      "answer": "Please message us on WhatsApp to confirm water resistance for the watch you want.",
+      "needs_check": true
+    },
+    {
+      "category": "About the shop",
+      "question": "Where are you located?",
+      "keywords": [
+        "location",
+        "address",
+        "where are you",
+        "shop",
+        "store",
+        "showroom",
+        "office",
+        "chittagong",
+        "chattogram",
+        "ctg",
+        "kothay"
+      ],
+      "answer": "We are in Chittagong, Bangladesh. We deliver all over the country."
+    },
+    {
+      "category": "About the shop",
+      "question": "What are your business hours?",
+      "keywords": [
+        "hours",
+        "open",
+        "opening",
+        "time",
+        "closing",
+        "close",
+        "schedule",
+        "when are you open",
+        "kokhon"
+      ],
+      "answer": "We are open Saturday to Thursday, 10:00 AM to 9:00 PM."
+    },
+    {
+      "category": "About the shop",
+      "question": "How can I contact you?",
+      "keywords": [
+        "contact",
+        "phone",
+        "call",
+        "number",
+        "email",
+        "mail",
+        "talk",
+        "speak",
+        "human",
+        "agent",
+        "help",
+        "support"
+      ],
+      "answer": "WhatsApp: https://wa.me/8801635990895 | Messenger: https://m.me/Stindoorzone | Instagram: @_st_indoor_zone | Email: stindoorzone@gmail.com"
+    },
+    {
+      "category": "About the shop",
+      "question": "Are your watches original / authentic?",
+      "keywords": [
+        "original",
+        "authentic",
+        "genuine",
+        "real",
+        "fake",
+        "copy",
+        "first copy",
+        "brand",
+        "quality"
+      ],
+      "answer": "Please message us on WhatsApp and we will give you the details of the watch you are interested in.",
+      "needs_check": true
+    },
+    {
+      "category": "About the shop",
+      "question": "Do you sell other products?",
+      "keywords": [
+        "board game",
+        "games",
+        "game",
+        "ring",
+        "sunglasses",
+        "wallet",
+        "other products",
+        "accessories"
+      ],
+      "answer": "Besides watches, we offer board games. For other accessories, please message us on WhatsApp to ask what is available.",
+      "needs_check": true
+    },
+    {
+      "category": "About the shop",
+      "question": "Do you sell in shops / wholesale?",
+      "keywords": [
+        "wholesale",
+        "reseller",
+        "resell",
+        "dealer",
+        "bulk order",
+        "shop owner"
+      ],
+      "answer": "For wholesale or reseller orders, please message us on WhatsApp.",
+      "needs_check": true
+    },
+    {
+      "category": "General",
+      "question": "Hello / greeting",
+      "keywords": [
+        "hi",
+        "hello",
+        "hey",
+        "assalamualaikum",
+        "salam",
+        "good morning",
+        "good evening",
+        "kemon acho",
+        "hlw"
+      ],
+      "answer": "Hello! Welcome to ST Indoor Zone. Ask me about our watches, colours, prices, delivery or how to order."
+    },
+    {
+      "category": "General",
+      "question": "Thank you",
+      "keywords": [
+        "thanks",
+        "thank you",
+        "thank",
+        "dhonnobad",
+        "ok thanks",
+        "tnx"
+      ],
+      "answer": "You're welcome! Message us any time if you need more help."
+    },
+    {
+      "category": "General",
+      "question": "Goodbye",
+      "keywords": [
+        "bye",
+        "goodbye",
+        "see you",
+        "allah hafez"
+      ],
+      "answer": "Thank you for visiting ST Indoor Zone. Have a great day!"
+    }
+  ]
+}
