@@ -255,7 +255,8 @@ src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
   // count the order once, even if the page is refreshed
   try {
     if (sessionStorage.getItem('stOrderTracked') !== String(o.id)) {
-      if (window.fbq) fbq('track', 'Lead', { value: o.total, currency: 'BDT' });
+      if (window.fbq) fbq('track', 'Lead', { value: Number(o.total), currency: 'BDT' });
+if (window.fbq) fbq('track', 'Purchase', { value: Number(o.total), currency: 'BDT' });
       sessionStorage.setItem('stOrderTracked', String(o.id));
     }
   } catch (e) {}
