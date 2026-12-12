@@ -1,366 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Watches | ST Indoor Zone</title>
-<meta name="description" content="Stylish wristwatches from ST Indoor Zone, Chittagong. Order on WhatsApp or Cash on Delivery. Delivery all over Bangladesh.">
-<link rel="canonical" href="https://stindoorzone.github.io/watch.html">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ST Indoor Zone">
-<meta property="og:title" content="Watches | ST Indoor Zone">
-<meta property="og:description" content="Stylish wristwatches for every look. Order on WhatsApp or Cash on Delivery.">
-<meta property="og:url" content="https://stindoorzone.github.io/watch.html">
-<meta property="og:image" content="https://stindoorzone.github.io/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-  :root{
-    --dark:#05090c;
-    --dark2:#0b1218;
-    --dark3:#111a22;
-    --teal:#00c9a7;
-    --gold:#c9a84c;
-    --text:#e8eef0;
-    --muted:#8fa3ab;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--dark);
-    color: var(--text);
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 18px;
-    line-height: 1.7;
-  }
-
-  nav {
-    position: sticky;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.2rem 4rem;
-    background: rgba(5,10,14,0.9);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(0,201,167,0.15);
-  }
-  .nav-logo {
-    font-family: 'Orbitron', monospace;
-    font-size: 1.3rem;
-    font-weight: 900;
-    color: var(--teal);
-    letter-spacing: 2px;
-    text-decoration: none;
-  }
-  .nav-logo span { color: var(--gold); }
-  .back-link {
-    color: var(--muted);
-    text-decoration: none;
-    font-weight: 600;
-    letter-spacing: 1px;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    transition: color 0.3s;
-  }
-  .back-link:hover { color: var(--teal); }
-
-  .detail-section { padding: 5rem 2rem; }
-  .detail-container {
-    max-width: 1000px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3.5rem;
-    align-items: center;
-  }
-  .detail-container + .detail-container { margin-top: 5rem; }
-  .gallery { position: relative; min-width: 0; }
-  .slider {
-    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-    border-radius: 12px; border: 1px solid rgba(0,201,167,0.15); scrollbar-width: none;
-  }
-  .slider::-webkit-scrollbar { display: none; }
-  .slide { flex: 0 0 100%; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; scroll-snap-align: center; }
-  .snav {
-    position: absolute; top: calc(50% - 12px); transform: translateY(-50%);
-    width: 40px; height: 40px; border-radius: 50%; border: none;
-    background: rgba(5,10,14,0.7); color: var(--teal); font-size: 26px; line-height: 1; cursor: pointer;
-  }
-  .snav.prev { left: 10px; }
-  .snav.next { right: 10px; }
-  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: #33424b; border: none; cursor: pointer; padding: 0; transition: all 0.2s; }
-  .dot.on { background: var(--teal); width: 24px; border-radius: 6px; }
-  .detail-photo {
-    width: 100%;
-    border-radius: 12px;
-    border: 1px solid rgba(0,201,167,0.15);
-    object-fit: cover;
-    max-height: 420px;
-  }
-  .detail-label {
-    font-family: 'Orbitron', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 1rem;
-  }
-  .detail-info h2 {
-    font-family: 'Orbitron', monospace;
-    font-size: clamp(1.6rem, 3.5vw, 2.3rem);
-    font-weight: 900;
-    margin-bottom: 1rem;
-    line-height: 1.2;
-  }
-  .detail-price {
-    font-family: 'Orbitron', monospace;
-    font-size: 1.8rem;
-    font-weight: 900;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-  }
-  .detail-price .old-price {
-    font-size: 1.1rem;
-    font-weight: 400;
-    color: var(--muted);
-    text-decoration: line-through;
-    margin-right: 0.8rem;
-  }
-  .detail-price .discount-badge {
-    font-size: 0.75rem;
-    font-weight: 700;
-    background: var(--teal);
-    color: var(--dark);
-    padding: 0.25rem 0.7rem;
-    border-radius: 4px;
-    margin-left: 0.8rem;
-    vertical-align: middle;
-  }
-  .price-note {
-    color: var(--gold);
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-  }
-  .detail-info p.desc { color: var(--muted); margin-bottom: 2rem; }
-  .detail-features { list-style: none; margin-bottom: 2.5rem; }
-  .detail-features li {
-    color: var(--muted);
-    padding-left: 1.4rem;
-    position: relative;
-    margin-bottom: 0.5rem;
-  }
-  .detail-features li::before {
-    content: '\2713';
-    color: var(--teal);
-    position: absolute;
-    left: 0;
-  }
-
-  .order-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 1rem 2.5rem;
-    font-family: 'Orbitron', monospace;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    background: #25D366;
-    color: #05090c;
-    transition: all 0.3s;
-  }
-  .order-btn:hover {
-    background: #2ee878;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(37,211,102,0.35);
-  }
-  .order-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
-
-  .btn-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
-  .btn-row .order-btn { padding: 1rem 1.6rem; }
-  .cart-btn { background: var(--teal); color: var(--dark); }
-  .cart-btn:hover { background: #12e0bd; box-shadow: 0 10px 30px rgba(0,201,167,0.35); }
-
-  /* Colour choice box */
-  .color-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  .color-opt {
-    flex: 1 1 100px; max-width: 130px; padding: 6px; border-radius: 8px; cursor: pointer;
-    background: var(--dark); border: 2px solid #33424b; color: var(--text); font: inherit; font-weight: 700;
-  }
-  .color-opt:hover { border-color: var(--teal); }
-  .color-opt img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 5px; }
-
-  /* Cart bar, cart panel, checkout form */
-  .cart-bar {
-    position: fixed;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 18px;
-    z-index: 90;
-    background: var(--teal);
-    color: var(--dark);
-    border: none;
-    border-radius: 30px;
-    padding: 0.8rem 1.6rem;
-    font-family: 'Orbitron', monospace;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    cursor: pointer;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.55);
-  }
-  .cart-bar[hidden] { display: none; }
-  .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.78);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 200;
-    padding: 16px;
-  }
-  .overlay[hidden] { display: none; }
-  .panel {
-    background: var(--dark2);
-    border: 1px solid var(--gold);
-    border-radius: 12px;
-    padding: 1.4rem;
-    width: 100%;
-    max-width: 430px;
-    max-height: 92vh;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-  }
-  .panel h3 {
-    font-family: 'Orbitron', monospace;
-    font-size: 1.05rem;
-    color: var(--gold);
-  }
-  .ci {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    padding-bottom: 0.6rem;
-  }
-  .ci small { color: var(--muted); }
-  .qty { display: flex; align-items: center; gap: 6px; }
-  .qty button {
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
-    border: 1px solid var(--gold);
-    background: transparent;
-    color: var(--gold);
-    cursor: pointer;
-    font: inherit;
-  }
-  .rows div { display: flex; justify-content: space-between; gap: 10px; }
-  .rows .delivery { color: var(--gold); font-weight: 700; }
-  .rows .grand {
-    font-weight: 700;
-    font-size: 1.15rem;
-    color: var(--teal);
-    border-top: 1px solid rgba(255,255,255,0.12);
-    margin-top: 6px;
-    padding-top: 6px;
-  }
-  .summary { background: var(--dark3); border-radius: 8px; padding: 0.8rem; }
-  .dnote {
-    background: rgba(201,168,76,0.12);
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    border-radius: 6px;
-    padding: 0.55rem 0.7rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-  .panel input, .panel textarea {
-    padding: 0.7rem;
-    border-radius: 6px;
-    border: 1px solid #33424b;
-    background: var(--dark);
-    color: var(--text);
-    font: inherit;
-  }
-  .panel textarea { min-height: 80px; }
-  .panel .hp { position: absolute; left: -9999px; }
-  .panel small { color: var(--muted); }
-  .ghost-btn {
-    background: transparent;
-    color: var(--gold);
-    border: 1px solid var(--gold);
-    border-radius: 6px;
-    padding: 0.6rem;
-    cursor: pointer;
-    font: inherit;
-    font-weight: 600;
-  }
-  .panel .order-btn { justify-content: center; }
-  #codMsg { color: var(--teal); font-weight: 600; }
-
-  footer {
-    background: var(--dark);
-    border-top: 1px solid rgba(0,201,167,0.1);
-    padding: 3rem 2rem;
-    text-align: center;
-  }
-  .footer-logo {
-    font-family: 'Orbitron', monospace;
-    font-size: 1.5rem;
-    font-weight: 900;
-    color: var(--teal);
-    margin-bottom: 1rem;
-  }
-  .footer-logo span { color: var(--gold); }
-  footer p { color: var(--muted); font-size: 0.9rem; }
-
-  .social-icons {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin: 16px 0;
-  }
-  .social-icons a {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    text-decoration: none;
-    transition: background 0.2s, color 0.2s;
-  }
-  .social-icons a:hover { background: var(--gold); color: var(--dark); }
-
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .detail-container { grid-template-columns: 1fr; gap: 2rem; }
-    .detail-container + .detail-container { margin-top: 3.5rem; }
-  }
-</style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watches | ST Indoor Zone</title><meta name="description" content="Premium watches with butterfly lock, folding clasp and 1 year machine warranty. Cash on Delivery all over Bangladesh."><link rel="canonical" href="https://stindoorzone.github.io/watch.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ST Indoor Zone"><meta property="og:title" content="Watches | ST Indoor Zone"><meta property="og:description" content="Premium watches with butterfly lock, folding clasp and 1 year machine warranty. Cash on Delivery all over Bangladesh."><meta property="og:url" content="https://stindoorzone.github.io/watch.html"><meta property="og:image" content="https://stindoorzone.github.io/og-image.jpg">
+<link rel="icon" href="favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -378,497 +21,109 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2383589625713476&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-</head>
-<body>
+</head><body>
+<div class="page">
 
-<nav>
-  <a href="index.html" class="nav-logo">ST INDOOR <span>ZONE</span></a>
-  <a href="index.html#products" class="back-link">&larr; Back to Products</a>
-</nav>
+<header class="nav"><div class="nav-in">
+<a class="brand" href="index.html" aria-label="ST Indoor Zone home"><img src="logo.jpg" alt=""><b>ST INDOOR <i>ZONE</i></b></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html">Home</a><a class="on" href="watch.html">Watches</a><a href="board-game.html">Board Games</a><a href="index.html#contact">Contact</a></nav>
+<button class="cartbtn" type="button" id="openCart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.5 12h11L21 7H6"></path></svg>Cart<b id="cnt">0</b></button>
+</div></header>
 
-<section class="detail-section">
-
-  <!-- WATCH 1 -->
-  <div class="detail-container">
-    <div class="gallery">
-      <div class="slider">
-        <img src="rolexpepsi.jpg" alt="Rolex Edition" class="slide">
-        <img src="rolexpepsi-1.jpeg" alt="Rolex Edition photo 2" class="slide" onerror="this.remove()">
-        <img src="rolexpepsi-2.jpeg" alt="Rolex Edition photo 3" class="slide" onerror="this.remove()">
-        <img src="rolexpepsi-3.jpeg" alt="Rolex Edition photo 4" class="slide" onerror="this.remove()">
-        <img src="rolexpepsi-4.jpeg" alt="Rolex Edition photo 5" class="slide" onerror="this.remove()">
-      </div>
-      <button type="button" class="snav prev" aria-label="Previous photo">&#8249;</button>
-      <button type="button" class="snav next" aria-label="Next photo">&#8250;</button>
-      <div class="dots"></div>
-    </div>
-    <div class="detail-info">
-      <div class="detail-label">Watches</div>
-      <h2>Rolex Edition</h2>
-      <div class="detail-price">1000 BDT</div>
-      <p class="desc">Red and blue bezel with a steel body. Sporty look for everyday wear.</p>
-      <ul class="detail-features">
-        <li>Steel body with a bold two-tone bezel</li>
-        <li>1 year machine warranty</li>
-        <li>Get a Premium box, Chain cutter and extra Battery</li>
-        <li>Delivery available in your area</li>
-        <li>Order and confirm easily on WhatsApp</li>
-      </ul>
-      <div class="btn-row">
-        <button type="button" class="order-btn cart-btn add-cart" data-product="Rolex Edition" data-price="1000" data-colors="Blue-Red=rolexpepsi.jpg|Black-Blue=rolexpepsi-1.jpeg|Black-Green=rolexpepsi-2.jpeg">Add to Cart</button>
-        <a class="order-btn" target="_blank" rel="noopener"
-           onclick="window.fbq&&fbq('track','Lead')"
-           href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Rolex%20Edition%20(1000%20BDT).">
-          Order via WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- WATCH 2 -->
-  <div class="detail-container">
-    <div class="gallery">
-      <div class="slider">
-        <img src="rolexaura.jpg" alt="Aura Watch" class="slide">
-        <img src="rolexaura-1.jpeg" alt="Aura Watch photo 2" class="slide" onerror="this.remove()">
-        <img src="rolexaura-2.jpeg" alt="Aura Watch photo 3" class="slide" onerror="this.remove()">
-        <img src="rolexaura-3.jpeg" alt="Aura Watch photo 4" class="slide" onerror="this.remove()">
-        <img src="rolexaura-4.jpeg" alt="Aura Watch photo 5" class="slide" onerror="this.remove()">
-      </div>
-      <button type="button" class="snav prev" aria-label="Previous photo">&#8249;</button>
-      <button type="button" class="snav next" aria-label="Next photo">&#8250;</button>
-      <div class="dots"></div>
-    </div>
-    <div class="detail-info">
-      <div class="detail-label">Watches</div>
-      <h2>Aura Watch</h2>
-      <div class="detail-price">350 BDT</div>
-      <p class="desc">Clean dial and a polished finish with lightweight body. Easy to wear with formal or casual outfits.</p>
-      <ul class="detail-features">
-        <li>Clean, classic dial</li>
-        <li>1 year machine warranty</li>
-        <li>Get a Premium box, Chain cutter and extra Battery</li>
-        <li>Delivery available in your area</li>
-        <li>Order and confirm easily on WhatsApp</li>
-      </ul>
-      <div class="btn-row">
-        <button type="button" class="order-btn cart-btn add-cart" data-product="Aura Watch" data-price="350" data-colors="White=rolexaura.jpg|Black=rolexaura-1.jpeg">Add to Cart</button>
-        <a class="order-btn" target="_blank" rel="noopener"
-           onclick="window.fbq&&fbq('track','Lead')"
-           href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Aura%20Watch%20(350%20BDT).">
-          Order via WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- WATCH 3 -->
-  <div class="detail-container">
-    <div class="gallery">
-      <div class="slider">
-        <img src="hublotchain.jpg" alt="Hublot Spider Dial" class="slide">
-        <img src="hublotchain-1.jpeg" alt="Hublot Spider Dial photo 2" class="slide" onerror="this.remove()">
-        <img src="hublotchain-2.jpeg" alt="Hublot Spider Dial photo 3" class="slide" onerror="this.remove()">
-        <img src="hublotchain-3.jpeg" alt="Hublot Spider Dial photo 4" class="slide" onerror="this.remove()">
-        <img src="hublotchain-4.jpeg" alt="Hublot Spider Dial photo 5" class="slide" onerror="this.remove()">
-      </div>
-      <button type="button" class="snav prev" aria-label="Previous photo">&#8249;</button>
-      <button type="button" class="snav next" aria-label="Next photo">&#8250;</button>
-      <div class="dots"></div>
-    </div>
-    <div class="detail-info">
-      <div class="detail-label">Watches</div>
-      <h2>Hublot Spider Dial</h2>
-      <div class="detail-price">950 BDT</div>
-      <p class="desc">Bold chain-style strap with a statement dial. Made to stand out.</p>
-      <ul class="detail-features">
-        <li>Chain-style strap with a statement dial</li>
-        <li>1 year machine warranty</li>
-        <li>Get a Premium box, Chain cutter and extra Battery</li>
-        <li>Delivery available in your area</li>
-        <li>Order and confirm easily on WhatsApp</li>
-      </ul>
-      <div class="btn-row">
-        <button type="button" class="order-btn cart-btn add-cart" data-product="Hublot Spider Dial" data-price="950" data-colors="Black=hublotchain-1.jpeg|Option 2=hublotchain-2.jpeg">Add to Cart</button>
-        <a class="order-btn" target="_blank" rel="noopener"
-           onclick="window.fbq&&fbq('track','Lead')"
-           href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Hublot%20Spider%20Dial%20(950%20BDT).">
-          Order via WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- WATCH 4 -->
-  <div class="detail-container">
-    <div class="gallery">
-      <div class="slider">
-        <img src="poedagar930.jpeg" alt="Poedagar Watch" class="slide">
-        <img src="poedagar930-1.jpeg" alt="Poedagar Watch photo 2" class="slide" onerror="this.remove()">
-        <img src="poedagar930-2.jpeg" alt="Poedagar Watch photo 3" class="slide" onerror="this.remove()">
-        <img src="poedagar930-3.jpeg" alt="Poedagar Watch photo 4" class="slide" onerror="this.remove()">
-        <img src="poedagar930-4.jpeg" alt="Poedagar Watch photo 5" class="slide" onerror="this.remove()">
-      </div>
-      <button type="button" class="snav prev" aria-label="Previous photo">&#8249;</button>
-      <button type="button" class="snav next" aria-label="Next photo">&#8250;</button>
-      <div class="dots"></div>
-    </div>
-    <div class="detail-info">
-      <div class="detail-label">Watches</div>
-      <h2>Poedagar Watch</h2>
-      <div class="detail-price">580 BDT</div>
-      <p class="desc">A stylish Poedagar wristwatch for everyday and formal wear.</p>
-      <ul class="detail-features">
-        <li>Stylish stainless steel body</li>
-        <li>1 year machine warranty</li>
-        <li>Get a Premium box, Chain cutter and extra Battery</li>
-        <li>Delivery available in your area</li>
-        <li>Order and confirm easily on WhatsApp</li>
-      </ul>
-      <div class="btn-row">
-        <button type="button" class="order-btn cart-btn add-cart" data-product="Poedagar Watch" data-price="580">Add to Cart</button>
-        <a class="order-btn" target="_blank" rel="noopener"
-           onclick="window.fbq&&fbq('track','Lead')"
-           href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Poedagar%20Watch%20(580%20BDT).">
-          Order via WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- WATCH 5 -->
-  <div class="detail-container">
-    <div class="gallery">
-      <div class="slider">
-        <img src="hublotbelt.jpeg" alt="Hublot Classic Fusion" class="slide">
-        <img src="hublotbelt-1.jpeg" alt="Hublot Classic Fusion 2" class="slide" onerror="this.remove()">
-        <img src="hublotbelt-2.jpeg" alt="Hublot Classic Fusion 3" class="slide" onerror="this.remove()">
-        <img src="hublotbelt-3.jpeg" alt="Hublot Classic Fusion" class="slide" onerror="this.remove()">
-        <img src="hublotbelt-4.jpeg" alt="Hublot Classic Fusion" class="slide" onerror="this.remove()">
-      </div>
-      <button type="button" class="snav prev" aria-label="Previous photo">&#8249;</button>
-      <button type="button" class="snav next" aria-label="Next photo">&#8250;</button>
-      <div class="dots"></div>
-    </div>
-    <div class="detail-info">
-      <div class="detail-label">Watches</div>
-      <h2>Hublot Classic Fusion</h2>
-      <div class="detail-price">950 BDT</div>
-      <p class="desc">A stylish wristwatch for everyday and formal wear.</p>
-      <ul class="detail-features">
-        <li>Stylish everyday design</li>
-        <li>1 year machine warranty</li>
-        <li>Get a Premium box, Chain cutter and extra Battery</li>
-        <li>Delivery available in your area</li>
-        <li>Order and confirm easily on WhatsApp</li>
-      </ul>
-      <div class="btn-row">
-        <button type="button" class="order-btn cart-btn add-cart" data-product="Hublot Classic Fusion" data-price="950" data-colors="Black=hublotbelt.jpeg|Brown=hublotbelt-1.jpeg">Add to Cart</button>
-        <a class="order-btn" target="_blank" rel="noopener"
-           onclick="window.fbq&&fbq('track','Lead')"
-           href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Hublot%20Classic%20Fusion%20(950%20BDT).">
-          Order via WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- WATCH 6 -->
-  <div class="detail-container">
-    <div class="gallery">
-      <div class="slider">
-        <img src="titanbelt.jpeg" alt="Titan Classic" class="slide">
-        <img src="titanbelt-1.jpeg" alt="Titan Classic photo 2" class="slide" onerror="this.remove()">
-        <img src="titanbelt-2.jpeg" alt="Titan Classic photo 3" class="slide" onerror="this.remove()">
-        <img src="titanbelt-3.jpeg" alt="Titan Classic photo 4" class="slide" onerror="this.remove()">
-        <img src="titanbelt-4.jpeg" alt="Titan Classic photo 5" class="slide" onerror="this.remove()">
-      </div>
-      <button type="button" class="snav prev" aria-label="Previous photo">&#8249;</button>
-      <button type="button" class="snav next" aria-label="Next photo">&#8250;</button>
-      <div class="dots"></div>
-    </div>
-    <div class="detail-info">
-      <div class="detail-label">Watches</div>
-      <h2>Titan Classic</h2>
-      <div class="detail-price">480 BDT</div>
-      <p class="desc">A stylish wristwatch for everyday and formal wear.</p>
-      <ul class="detail-features">
-        <li>Stylish everyday design</li>
-        <li>1 year machine warranty</li>
-        <li>Get a Premium box, Chain cutter and extra Battery</li>
-        <li>Delivery available in your area</li>
-        <li>Order and confirm easily on WhatsApp</li>
-      </ul>
-      <div class="btn-row">
-        <button type="button" class="order-btn cart-btn add-cart" data-product="Titan Classic" data-price="480" data-colors="Grey=titanbelt.jpeg|Black=titanbelt-1.jpeg">Add to Cart</button>
-        <a class="order-btn" target="_blank" rel="noopener"
-           onclick="window.fbq&&fbq('track','Lead')"
-           href="https://wa.me/8801635990895?text=Hi%20ST%20Indoor%20Zone%2C%20I%20want%20to%20order%20the%20Titan%20Classic%20(480%20BDT).">
-          Order via WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-
+<!-- header -->
+<section class="phead">
+<div class="glow" style="right:-160px;top:-200px;width:700px;height:700px"></div>
+<div class="dust" aria-hidden="true">
+<i style="--l:8%;--d:0s;--t:15s"></i><i style="--l:22%;--d:4s;--t:18s"></i><i style="--l:38%;--d:8s;--t:14s"></i><i style="--l:55%;--d:2s;--t:19s"></i><i style="--l:71%;--d:6s;--t:16s"></i><i style="--l:88%;--d:10s;--t:17s"></i>
+</div>
+<div class="wrap">
+<div class="crumb in d1"><a href="index.html">Home</a> &nbsp;/&nbsp; <b>Watches</b></div>
+<h1 class="h1 in d2" style="font-size:clamp(44px,6vw,76px)">The Watch <span class="shimmer">Collection</span></h1>
+<div class="rule"></div>
+<p class="sub in d3">Stylish wristwatches for every look. Every watch comes with a 1 year machine warranty, a premium box, a chain cutter and an extra battery.</p>
+</div>
 </section>
 
-<footer>
-  <div class="footer-logo">ST INDOOR <span>ZONE</span></div>
-  <div class="social-icons">
-    <a href="https://www.facebook.com/share/1HRB2HBvdS/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-    <a href="https://www.instagram.com/_st_indoor_zone" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-    <a href="https://m.me/Stindoorzone" target="_blank" rel="noopener" aria-label="Messenger"><i class="fa-brands fa-facebook-messenger"></i></a>
-    <a href="https://wa.me/8801635990895" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-  </div>
-  <p>Chittagong, Bangladesh | stindoorzone@gmail.com</p>
-</footer>
-
-<!-- Cart bar (appears after the first item is added) -->
-<button type="button" id="cartBar" class="cart-bar" hidden>&#128722; View Cart (<span id="cartCount">0</span>)</button>
-
-<!-- Colour choice -->
-<div id="colorPanel" class="overlay" hidden>
-  <div class="panel">
-    <h3>Choose your colour</h3>
-    <p id="colorProduct"></p>
-    <div id="colorList" class="color-list"></div>
-    <button type="button" id="colorClose" class="ghost-btn">Cancel</button>
-  </div>
+<section class="sec" style="padding-top:80px"><div class="wrap"><div class="grid"><div class="pcard rv" data-i="0"><div class="pimg"><img src="rolexpepsi.jpg" alt="Rolex Edition" loading="lazy" onerror="this.style.display='none'"><img src="rolexpepsi.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="pbody"><h3 class="pname">Rolex Edition</h3><p class="pdesc">Red and blue bezel with a steel body. Sporty look for everyday wear. Fitted with a premium butterfly lock.</p><div class="pcol"><span>Steel body</span><span><i class="dot" style="background:linear-gradient(135deg,#1f5fbf 50%,#c8202b 50%)"></i>Blue-Red</span><span><i class="dot" style="background:linear-gradient(135deg,#111 50%,#1f5fbf 50%)"></i>Black-Blue</span><span><i class="dot" style="background:linear-gradient(135deg,#111 50%,#1e9d57 50%)"></i>Black-Green</span></div>
+<dl class="pdet"><dt>Lock</dt><dd>Premium butterfly lock</dd><dt>Colours</dt><dd>Blue-Red · Black-Blue · Black-Green</dd><dt>Warranty</dt><dd>1 year machine warranty</dd><dt>In the box</dt><dd>Premium box, chain cutter, extra battery</dd></dl>
+<div class="pfoot"><div class="price">1,000<small>BDT</small></div><div class="pact"><button class="btn btn-gold add" type="button" data-i="0">Add to Cart</button><a class="btn btn-line" href="https://wa.me/8801635990895?text=Hi%%20ST%%20Indoor%%20Zone%%2C%%20I%%20want%%20to%%20order%%20the%%20Rolex%20Edition%%20(1000%%20BDT)." target="_blank" rel="noopener">WhatsApp</a></div></div></div></div>
+<div class="pcard rv" data-i="1"><div class="pimg"><img src="hublotchain.jpg" alt="Hublot Spider" loading="lazy" onerror="this.style.display='none'"><img src="hublotchain-1.jpeg" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="pbody"><h3 class="pname">Hublot Spider</h3><p class="pdesc">Bold chain-style strap with a statement dial. Made to stand out. Fitted with a premium butterfly lock.</p><div class="pcol"><span><i class="dot" style="background:#141414"></i>Black</span><span><i class="dot" style="background:#f2f2f2"></i>White</span></div>
+<dl class="pdet"><dt>Lock</dt><dd>Premium butterfly lock</dd><dt>Colours</dt><dd>Black · White</dd><dt>Warranty</dt><dd>1 year machine warranty</dd><dt>In the box</dt><dd>Premium box, chain cutter, extra battery</dd></dl>
+<div class="pfoot"><div class="price">950<small>BDT</small></div><div class="pact"><button class="btn btn-gold add" type="button" data-i="1">Add to Cart</button><a class="btn btn-line" href="https://wa.me/8801635990895?text=Hi%%20ST%%20Indoor%%20Zone%%2C%%20I%%20want%%20to%%20order%%20the%%20Hublot%20Spider%%20(950%%20BDT)." target="_blank" rel="noopener">WhatsApp</a></div></div></div></div>
+<div class="pcard rv" data-i="2"><div class="pimg"><img src="hublotbelt.jpeg" alt="Hublot Classic Fusion" loading="lazy" onerror="this.style.display='none'"><img src="hublotbelt-1.jpeg" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="pbody"><h3 class="pname">Hublot Classic Fusion</h3><p class="pdesc">A stylish wristwatch for everyday and formal wear. Comes with a deployant folding clasp.</p><div class="pcol"><span><i class="dot" style="background:#141414"></i>Black</span><span><i class="dot" style="background:#8a5a2b"></i>Brown</span></div>
+<dl class="pdet"><dt>Lock</dt><dd>Deployant folding clasp</dd><dt>Colours</dt><dd>Black · Brown</dd><dt>Warranty</dt><dd>1 year machine warranty</dd><dt>In the box</dt><dd>Premium box, chain cutter, extra battery</dd></dl>
+<div class="pfoot"><div class="price">950<small>BDT</small></div><div class="pact"><button class="btn btn-gold add" type="button" data-i="2">Add to Cart</button><a class="btn btn-line" href="https://wa.me/8801635990895?text=Hi%%20ST%%20Indoor%%20Zone%%2C%%20I%%20want%%20to%%20order%%20the%%20Hublot%20Classic%20Fusion%%20(950%%20BDT)." target="_blank" rel="noopener">WhatsApp</a></div></div></div></div>
+<div class="pcard rv" data-i="3"><div class="pimg"><img src="poedagar930.jpeg" alt="Poedagar Watch" loading="lazy" onerror="this.style.display='none'"><img src="poedagar930.jpeg" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="pbody"><h3 class="pname">Poedagar Watch</h3><p class="pdesc">A stylish stainless steel body for everyday and formal wear. Fitted with a premium butterfly lock.</p><div class="pcol"><span>Stainless steel</span></div>
+<dl class="pdet"><dt>Lock</dt><dd>Premium butterfly lock</dd><dt>Colours</dt><dd>Single colour</dd><dt>Warranty</dt><dd>1 year machine warranty</dd><dt>In the box</dt><dd>Premium box, chain cutter, extra battery</dd></dl>
+<div class="pfoot"><div class="price">600<small>BDT</small></div><div class="pact"><button class="btn btn-gold add" type="button" data-i="3">Add to Cart</button><a class="btn btn-line" href="https://wa.me/8801635990895?text=Hi%%20ST%%20Indoor%%20Zone%%2C%%20I%%20want%%20to%%20order%%20the%%20Poedagar%20Watch%%20(600%%20BDT)." target="_blank" rel="noopener">WhatsApp</a></div></div></div></div>
+<div class="pcard rv" data-i="4"><div class="pimg"><img src="titanbelt.jpeg" alt="Titan Classic" loading="lazy" onerror="this.style.display='none'"><img src="titanbelt-1.jpeg" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="pbody"><h3 class="pname">Titan Classic</h3><p class="pdesc">A stylish wristwatch for everyday and formal wear. Comes with a folding magnetic clasp.</p><div class="pcol"><span><i class="dot" style="background:#8d9296"></i>Grey</span><span><i class="dot" style="background:#141414"></i>Black</span></div>
+<dl class="pdet"><dt>Lock</dt><dd>Folding magnetic clasp</dd><dt>Colours</dt><dd>Grey · Black</dd><dt>Warranty</dt><dd>1 year machine warranty</dd><dt>In the box</dt><dd>Premium box, chain cutter, extra battery</dd></dl>
+<div class="pfoot"><div class="price">480<small>BDT</small></div><div class="pact"><button class="btn btn-gold add" type="button" data-i="4">Add to Cart</button><a class="btn btn-line" href="https://wa.me/8801635990895?text=Hi%%20ST%%20Indoor%%20Zone%%2C%%20I%%20want%%20to%%20order%%20the%%20Titan%20Classic%%20(480%%20BDT)." target="_blank" rel="noopener">WhatsApp</a></div></div></div></div>
+<div class="pcard rv" data-i="5"><div class="pimg"><img src="rolexaura-web.jpg" alt="Aura Watch" loading="lazy" onerror="this.style.display='none'"><img src="rolexaura-1.jpeg" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="pbody"><h3 class="pname">Aura Watch</h3><p class="pdesc">Clean dial and a polished finish on a lightweight body. Easy to wear with formal or casual outfits. Fitted with a premium butterfly lock.</p><div class="pcol"><span><i class="dot" style="background:#f2f2f2"></i>White</span><span><i class="dot" style="background:#141414"></i>Black</span></div>
+<dl class="pdet"><dt>Lock</dt><dd>Premium butterfly lock</dd><dt>Colours</dt><dd>White · Black</dd><dt>Warranty</dt><dd>1 year machine warranty</dd><dt>In the box</dt><dd>Premium box, chain cutter, extra battery</dd></dl>
+<div class="pfoot"><div class="price">400<small>BDT</small></div><div class="pact"><button class="btn btn-gold add" type="button" data-i="5">Add to Cart</button><a class="btn btn-line" href="https://wa.me/8801635990895?text=Hi%%20ST%%20Indoor%%20Zone%%2C%%20I%%20want%%20to%%20order%%20the%%20Aura%20Watch%%20(400%%20BDT)." target="_blank" rel="noopener">WhatsApp</a></div></div></div></div>
+</div></div></section>
+<!-- in the box -->
+<section class="sec sec-alt"><div class="wrap">
+<div class="center rv" style="margin-bottom:48px">
+<div class="eyebrow">In every box</div>
+<h2 class="title">Ready to wear. <em>Ready to gift.</em></h2>
+<div class="rule"></div>
 </div>
-
-<!-- Cart panel -->
-<div id="cartPanel" class="overlay" hidden>
-  <div class="panel">
-    <h3>Your Cart</h3>
-    <div id="cartItems"></div>
-    <div id="cartTotals" class="rows"></div>
-    <div class="dnote">Delivery charge: 120 BDT for the whole order (Cash on Delivery).</div>
-    <button type="button" id="checkoutBtn" class="order-btn cart-btn">Proceed to Order</button>
-    <button type="button" id="cartBack" class="ghost-btn">Continue Shopping</button>
-  </div>
+<div class="grid4">
+<div class="ftile rv"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"></rect><path d="M5 12v9h14v-9"></path><path d="M12 8v13"></path><path d="M12 8c-2-4-6-3.5-5 0M12 8c2-4 6-3.5 5 0"></path></svg><h4>Premium box</h4><p>A gift-ready box with every watch.</p></div>
+<div class="ftile rv"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg><h4>Chain cutter</h4><p>Fit the strap to your wrist yourself.</p></div>
+<div class="ftile rv"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"></rect><path d="M10 2h4M12 9v5M9.5 11.5h5"></path></svg><h4>Extra battery</h4><p>A spare, so you are never stuck.</p></div>
+<div class="ftile rv"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><h4>1 year warranty</h4><p>Machine warranty on every watch.</p></div>
 </div>
+</div></section>
 
-<!-- Order form -->
-<div id="codModal" class="overlay" hidden>
-  <form id="codForm" class="panel">
-    <h3>Confirm your order</h3>
-    <div id="codSummary" class="summary rows"></div>
-    <input type="text" name="name" placeholder="Your name" required>
-    <input type="tel" name="phone" placeholder="Phone (01XXXXXXXXX)" required pattern="01[3-9][0-9]{8}">
-    <input type="email" name="email" placeholder="Email address (for order confirmation)" required>
-    <textarea name="address" placeholder="Full delivery address" required></textarea>
-    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off">
-    <div class="dnote">Delivery charge: 120 BDT is included in the total. Pay the full amount in cash when you receive your order.</div>
-    <small>We use your details only to deliver your order. We will send you an email after confirming your order within business hours.</small>
-    <button type="submit" class="order-btn cart-btn">Confirm Order (Cash on Delivery)</button>
-    <button type="button" id="codClose" class="ghost-btn">Cancel</button>
-    <p id="codMsg"></p>
-  </form>
+<!-- footer -->
+<footer id="contact" class="foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><img src="logo.jpg" alt=""><b>ST INDOOR <i>ZONE</i></b></a><p>Premium fashion accessories and games, delivered all over Bangladesh. Play • Wear • Enjoy.</p></div>
+<div><h5>Explore</h5><ul><li><a href="index.html">Home</a></li><li><a href="watch.html">Watches</a></li><li><a href="board-game.html">Board Games</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+<div><h5>Visit</h5><ul><li>Chittagong, Bangladesh</li><li>Saturday to Thursday<br>10:00 AM to 9:00 PM</li><li><a href="mailto:stindoorzone@gmail.com">stindoorzone@gmail.com</a></li></ul></div>
+<div><h5>Chat with us</h5><div class="soc"><a href="https://wa.me/8801635990895" target="_blank" rel="noopener">WhatsApp</a><a href="https://m.me/Stindoorzone" target="_blank" rel="noopener">Messenger</a><a href="https://www.instagram.com/_st_indoor_zone" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1HRB2HBvdS/" target="_blank" rel="noopener">Facebook</a></div></div>
 </div>
+<div class="copy">© 2026 ST Indoor Zone. All rights reserved.</div>
+</div></footer>
 
-<script>
-(function () {
-  var WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbypeES_mQD72R75tp34eOTV7pRYbgEmIsdKfL8HnxLmR3ro4Yf1xwtlNtCR9C5GvTvfbw/exec";
-  var DELIVERY = 120;
-
-  var cart = [];
-  try { cart = JSON.parse(localStorage.getItem('stcart') || '[]'); } catch (e) { cart = []; }
-
-  // keep saved cart in sync with the prices on this page
-  var prices = {};
-  document.querySelectorAll('.add-cart').forEach(function (b) { prices[b.dataset.product] = +b.dataset.price; });
-  var colours = {};
-  document.querySelectorAll('.add-cart').forEach(function (b) {
-    if (b.dataset.colors) colours[b.dataset.product] = b.dataset.colors.split('|').map(function (c) {
-      var p = c.split('=');
-      return { name: p[0], photo: p[1] };
-    });
-  });
-  // drop saved items that have no valid colour
-  cart = cart.filter(function (i) {
-               var n = i.base || i.name, list = colours[n];
-               return prices[n] !== undefined && i.qty > 0 &&
-                 (!list || list.some(function (c) { return i.name === n + ' - ' + c.name; }));
-             })
-             .map(function (i) { i.price = prices[i.base || i.name]; return i; });
-
-  var cartBar = document.getElementById('cartBar');
-  var cartPanel = document.getElementById('cartPanel');
-  var modal = document.getElementById('codModal');
-  var form = document.getElementById('codForm');
-  var msg = document.getElementById('codMsg');
-
-  function save() { try { localStorage.setItem('stcart', JSON.stringify(cart)); } catch (e) {} }
-  function fmt(n) { return n + ' BDT'; }
-  function subtotal() { return cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0); }
-  function totalsHtml(s) {
-    return '<div><span>Subtotal</span><span>' + fmt(s) + '</span></div>' +
-           '<div class="delivery"><span>Delivery charge</span><span>' + fmt(DELIVERY) + '</span></div>' +
-           '<div class="grand"><span>Total to pay</span><span>' + fmt(s + DELIVERY) + '</span></div>';
-  }
-
-  function render() {
-    var n = cart.reduce(function (s, i) { return s + i.qty; }, 0);
-    document.getElementById('cartCount').textContent = n;
-    cartBar.hidden = (n === 0);
-    var box = document.getElementById('cartItems');
-    if (!cart.length) {
-      box.innerHTML = '<p>Your cart is empty.</p>';
-    } else {
-      box.innerHTML = cart.map(function (i, x) {
-        return '<div class="ci"><div><b>' + i.name + '</b><br><small>' + fmt(i.price) + ' each</small></div>' +
-          '<div class="qty">' +
-          '<button type="button" data-a="dec" data-i="' + x + '">&minus;</button>' +
-          '<span>' + i.qty + '</span>' +
-          '<button type="button" data-a="inc" data-i="' + x + '">+</button>' +
-          '<button type="button" data-a="rm" data-i="' + x + '">&#10005;</button>' +
-          '</div></div>';
-      }).join('');
-    }
-    document.getElementById('cartTotals').innerHTML = totalsHtml(subtotal());
-    document.getElementById('checkoutBtn').disabled = !cart.length;
-    if (!cart.length) cartPanel.hidden = true;
-  }
-
-  var colorPanel = document.getElementById('colorPanel');
-  function askColour(product, done) {
-    var list = document.getElementById('colorList');
-    list.innerHTML = '';
-    document.getElementById('colorProduct').textContent = product;
-    colours[product].forEach(function (c) {
-      var o = document.createElement('button');
-      o.type = 'button'; o.className = 'color-opt';
-      var img = document.createElement('img');
-      img.src = c.photo; img.alt = '';
-      img.onerror = function () { img.remove(); };
-      o.append(img, c.name);
-      o.addEventListener('click', function () { colorPanel.hidden = true; done(c.name); });
-      list.appendChild(o);
-    });
-    colorPanel.hidden = false;
-  }
-  document.getElementById('colorClose').addEventListener('click', function () { colorPanel.hidden = true; });
-
-  function addToCart(b, colour) {
-    var product = b.dataset.product;
-    var name = colour ? product + ' - ' + colour : product;
-    var f = cart.find(function (i) { return i.name === name; });
-    if (f) { f.qty++; } else { cart.push({ name: name, base: product, price: +b.dataset.price, qty: 1 }); }
-    save(); render();
-    if (window.fbq) fbq('track', 'AddToCart', { content_name: name, value: +b.dataset.price, currency: 'BDT' });
-    b.textContent = 'Added \u2713';
-    setTimeout(function () { b.textContent = 'Add to Cart'; }, 1000);
-  }
-
-  document.querySelectorAll('.add-cart').forEach(function (b) {
-    var product = b.dataset.product;
-    b.addEventListener('click', function () {
-      if (!colours[product]) return addToCart(b);
-      askColour(product, function (colour) { addToCart(b, colour); });
-    });
-    // WhatsApp orders ask for the colour too
-    var link = b.parentNode.querySelector('a.order-btn');
-    if (colours[product]) link.addEventListener('click', function (e) {
-      e.preventDefault();
-      askColour(product, function (colour) {
-        window.open(link.href + encodeURIComponent(' Colour: ' + colour), '_blank', 'noopener');
-      });
-    });
-  });
-
-  document.getElementById('cartItems').addEventListener('click', function (e) {
-    var a = e.target.dataset.a, x = +e.target.dataset.i;
-    if (!a) return;
-    if (a === 'inc') cart[x].qty++;
-    if (a === 'dec') { cart[x].qty--; if (cart[x].qty < 1) cart.splice(x, 1); }
-    if (a === 'rm') cart.splice(x, 1);
-    save(); render();
-  });
-
-  cartBar.addEventListener('click', function () { cartPanel.hidden = false; });
-  document.getElementById('cartBack').addEventListener('click', function () { cartPanel.hidden = true; });
-
-  document.getElementById('checkoutBtn').addEventListener('click', function () {
-    cartPanel.hidden = true;
-    document.getElementById('codSummary').innerHTML =
-      cart.map(function (i) {
-        return '<div><span>' + i.name + ' \u00d7 ' + i.qty + '</span><span>' + fmt(i.price * i.qty) + '</span></div>';
-      }).join('') + totalsHtml(subtotal());
-    msg.textContent = '';
-    modal.hidden = false;
-  });
-  document.getElementById('codClose').addEventListener('click', function () { modal.hidden = true; });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!cart.length) return;
-    var f = Object.fromEntries(new FormData(form));
-    if (f.website) return; // bots fill the hidden field
-
-    var sub = subtotal(), total = sub + DELIVERY;
-    var items = cart.map(function (i) { return i.name + ' x' + i.qty + ' (' + (i.price * i.qty) + ' BDT)'; }).join(', ');
-    var data = {
-      product: items + ' + Delivery ' + DELIVERY + ' BDT',
-      price: String(total),
-      subtotal: String(sub),
-      delivery: String(DELIVERY),
-      total: String(total),
-      name: f.name,
-      phone: f.phone,
-      email: f.email,
-      address: f.address
-    };
-
-    var btn = form.querySelector('button[type=submit]');
-    btn.disabled = true; msg.textContent = 'Sending...';
-    fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) })
-      .then(function () {
-        try { sessionStorage.setItem('stOrder', JSON.stringify({ id: Date.now(), items: cart.map(function (i) { return { name: i.name, qty: i.qty, price: i.price }; }), subtotal: sub, delivery: DELIVERY, total: total, name: f.name, phone: f.phone, email: f.email, address: f.address })); } catch (e) {}
-        msg.textContent = 'Order received! Taking you to your confirmation...';
-        cart = []; save();
-        form.reset();
-        setTimeout(function () { window.location.href = 'thankyou.html'; }, 500);
-      })
-      .catch(function () {
-        msg.textContent = 'Something went wrong. Please order on WhatsApp instead.';
-      })
-      .then(function () { btn.disabled = false; });
-  });
-
-  render();
-})();
-</script>
-<script>
-// photo slider: arrows, dots and swipe
-document.querySelectorAll('.gallery').forEach(function (g) {
-  var slider = g.querySelector('.slider'), dots = g.querySelector('.dots');
-  var prev = g.querySelector('.prev'), next = g.querySelector('.next');
-  function mark() {
-    var i = Math.round(slider.scrollLeft / slider.clientWidth);
-    Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
-  }
-  function build() {
-    var n = slider.children.length;
-    dots.innerHTML = '';
-    var show = n > 1 ? '' : 'none';
-    dots.style.display = show; prev.style.display = show; next.style.display = show;
-    for (var i = 0; i < n; i++) {
-      (function (i) {
-        var d = document.createElement('button');
-        d.type = 'button'; d.className = 'dot'; d.setAttribute('aria-label', 'Photo ' + (i + 1));
-        d.addEventListener('click', function () { slider.scrollTo({ left: i * slider.clientWidth }); });
-        dots.appendChild(d);
-      })(i);
-    }
-    mark();
-  }
-  slider.addEventListener('scroll', mark);
-  prev.addEventListener('click', function () { slider.scrollBy({ left: -slider.clientWidth }); });
-  next.addEventListener('click', function () { slider.scrollBy({ left: slider.clientWidth }); });
-  new MutationObserver(build).observe(slider, { childList: true });
-  build();
-});
-</script>
+<div class="overlay" id="pickOv" hidden><div class="modal" role="dialog" aria-label="Choose your colour"><h3>Choose your colour</h3><p id="pickName"></p><div class="opts" id="pickOpts"></div><button class="btn btn-line" type="button" id="pickX" style="width:100%">Cancel</button></div></div>
+<div class="overlay" id="coOv" hidden><form class="modal wide" id="coForm" aria-label="Order details"><h3>Your details</h3><p>Cash on Delivery. We confirm by phone or email.</p>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="fld">Full name<input name="name" required autocomplete="name"></label><label class="fld">Phone<input name="phone" type="tel" required pattern="01[0-9]{9}" placeholder="01XXXXXXXXX" autocomplete="tel"></label><label class="fld">Email<input name="email" type="email" required autocomplete="email"></label><label class="fld">Full address<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
+<button class="btn btn-gold" type="submit" id="coBtn" style="width:100%;margin-bottom:10px">Place order</button><button class="btn btn-line" type="button" id="coX" style="width:100%">Back</button></form></div>
+<div class="overlay" id="drOv" style="z-index:85" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your cart"><div class="dr-head"><h3>Your Cart</h3><button class="x" type="button" id="closeCart" aria-label="Close cart">×</button></div><div class="dr-body" id="items"></div>
+<div class="dr-foot" id="foot" hidden><div class="row"><span>Subtotal</span><span id="sub"></span></div><div class="row gold"><span>Delivery charge</span><span>120 BDT</span></div><div class="row grand"><span>Total to pay</span><span id="tot"></span></div><div class="note">Delivery charge: 120 BDT for the whole order (Cash on Delivery).</div><button class="btn btn-gold" type="button" id="goOrder">Proceed to Order</button><button class="btn btn-line" type="button" id="cont">Continue Shopping</button></div></aside>
+</div>
 <script src="st-chatbot.js" defer></script>
-</body>
-</html>
+<script src="site.js"></script><script>
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbypeES_mQD72R75tp34eOTV7pRYbgEmIsdKfL8HnxLmR3ro4Yf1xwtlNtCR9C5GvTvfbw/exec";
+var P=[{"name": "Rolex Edition", "price": 1000, "img": "rolexpepsi.jpg", "colors": ["Blue-Red", "Black-Blue", "Black-Green"], "photos": {"Blue-Red": "rolexpepsi.jpg", "Black-Blue": "rolexpepsi-1.jpeg", "Black-Green": "rolexpepsi-2.jpeg"}}, {"name": "Hublot Spider", "price": 950, "img": "hublotchain.jpg", "colors": ["Black", "White"], "photos": {"Black": "hublotchain-1.jpeg", "White": "hublotchain-2.jpeg"}}, {"name": "Hublot Classic Fusion", "price": 950, "img": "hublotbelt.jpeg", "colors": ["Black", "Brown"], "photos": {"Black": "hublotbelt.jpeg", "Brown": "hublotbelt-1.jpeg"}}, {"name": "Poedagar Watch", "price": 600, "img": "poedagar930.jpeg", "colors": [], "photos": {}}, {"name": "Titan Classic", "price": 480, "img": "titanbelt.jpeg", "colors": ["Grey", "Black"], "photos": {"Grey": "titanbelt.jpeg", "Black": "titanbelt-1.jpeg"}}, {"name": "Aura Watch", "price": 400, "img": "rolexaura-web.jpg", "colors": ["White", "Black"], "photos": {"White": "rolexaura-web.jpg", "Black": "rolexaura-1.jpeg"}}],cart=[];try{cart=JSON.parse(localStorage.getItem('stz_cart')||'[]')}catch(e){}
+var $=function(i){return document.getElementById(i)},fm=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')};
+function save(){try{localStorage.setItem('stz_cart',JSON.stringify(cart))}catch(e){}}
+function open_(o,v){$(o).hidden=!v}
+function drawer(v){$('drawer').classList.toggle('open',v);$('drOv').hidden=!v}
+function add(p,col){var k=p.name+(col?' - '+col:''),f=cart.filter(function(i){return i.key==k})[0];if(f)f.qty++;else cart.push({key:k,name:p.name,colour:col,price:p.price,qty:1,img:(p.photos&&p.photos[col])||p.img});save();if(window.fbq)fbq('track','AddToCart',{content_name:k,value:p.price,currency:'BDT'});open_('pickOv',false);render();drawer(true)}
+function chg(k,d){cart.forEach(function(i){if(i.key==k)i.qty+=d});cart=cart.filter(function(i){return i.qty>0});save();render()}
+function render(){var n=0,s=0,h='';cart.forEach(function(i){n+=i.qty;s+=i.price*i.qty;h+='<div class="ci"><img src="'+i.img+'" alt=""><div class="ci-t"><b>'+i.name+'</b><span>'+(i.colour?i.colour+' · ':'')+fm(i.price)+' BDT each</span></div><div class="qty"><button type="button" data-k="'+i.key+'" data-d="-1" aria-label="Remove one">−</button><span>'+i.qty+'</span><button type="button" data-k="'+i.key+'" data-d="1" aria-label="Add one">+</button></div></div>'});$('items').innerHTML=h||'<div class="empty">Your cart is empty.</div>';$('cnt').textContent=n;$('foot').hidden=!n;$('sub').textContent=fm(s)+' BDT';$('tot').textContent=fm(s+120)+' BDT'}
+document.addEventListener('click',function(e){var t=e.target,b;
+if(b=t.closest('.add')){var p=P[+b.dataset.i];if(p.colors.length>1){$('pickName').textContent=p.name;$('pickOpts').innerHTML=p.colors.map(function(c){return '<button class="opt" type="button" data-c="'+c+'" data-i="'+b.dataset.i+'">'+c+'</button>'}).join('');open_('pickOv',true)}else add(p,p.colors[0]||'')}
+else if(b=t.closest('.opt'))add(P[+b.dataset.i],b.dataset.c);
+else if(b=t.closest('.qty button'))chg(b.dataset.k,+b.dataset.d);
+else if(t.id=='pickOv'||t.id=='pickX')open_('pickOv',false);
+else if(t.closest('#openCart'))drawer(true);
+else if(t.id=='closeCart'||t.id=='drOv'||t.id=='cont')drawer(false);
+else if(t.id=='goOrder'){drawer(false);open_('coOv',true)}
+else if(t.id=='coX'||t.id=='coOv')open_('coOv',false)});
+$('coForm').addEventListener('submit',function(e){e.preventDefault();if(!cart.length)return;var f=Object.fromEntries(new FormData(this));if(f.website)return;
+var sub=0;cart.forEach(function(i){sub+=i.price*i.qty});var DEL=120,total=sub+DEL;
+var items=cart.map(function(i){return i.key+' x'+i.qty+' ('+(i.price*i.qty)+' BDT)'}).join(', ');
+var data={product:items+' + Delivery '+DEL+' BDT',price:String(total),subtotal:String(sub),delivery:String(DEL),total:String(total),name:f.name,phone:f.phone,email:f.email,address:f.address};
+var btn=$('coBtn');btn.disabled=true;btn.textContent='Sending...';
+fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)}).then(function(){
+try{sessionStorage.setItem('stOrder',JSON.stringify({id:Date.now(),items:cart.map(function(i){return{name:i.key,qty:i.qty,price:i.price}}),subtotal:sub,delivery:DEL,total:total,name:f.name,phone:f.phone,email:f.email,address:f.address}))}catch(x){}
+cart=[];save();location.href='thankyou.html'}).catch(function(){btn.disabled=false;btn.textContent='Place order';alert('Something went wrong. Please order on WhatsApp instead.')})});
+render();
+</script></body></html>
