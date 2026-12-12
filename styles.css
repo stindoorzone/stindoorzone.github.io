@@ -307,3 +307,23 @@ body{margin:0;background:#050d0c}
 @media (max-width:860px){.nav-in{justify-content:center}.navlinks{display:flex!important;order:3;width:100%;justify-content:center;gap:22px;font-size:12px}}
 
 [hidden]{display:none!important}
+
+/* floating cart bar */
+.cart-bar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:10px;padding:15px 28px;border:1px solid #d4af37;border-radius:999px;background:linear-gradient(135deg,#f3dc8e,#d4af37 55%,#a8832a);color:#1a1405;font:600 15px 'Jost',sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 30px rgba(212,175,55,.25);animation:barpop .4s cubic-bezier(.2,.7,.2,1)}
+.cart-bar svg{width:20px;height:20px;stroke:#1a1405;fill:none;stroke-width:1.8}
+.cart-bar small{font-size:14px;opacity:.8}
+@keyframes barpop{from{opacity:0;transform:translate(-50%,24px)}}
+body.modal-open .cart-bar{display:none}
+body.modal-open #stc-btn,body.modal-open #stc-panel{display:none!important}
+.opt{display:flex;align-items:center;gap:12px}
+.opt img{width:46px;height:46px;object-fit:cover;border-radius:6px;flex:none}
+/* order via chat */
+.chatpick{position:relative;display:inline-block}
+.chatmenu{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);display:flex;gap:12px;padding:10px 12px;background:#0a1b18;border:1px solid rgba(212,175,55,.45);border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.5);animation:menupop .25s cubic-bezier(.2,.7,.2,1)}
+.chatmenu[hidden]{display:none}
+.chatmenu a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:transform .25s,box-shadow .25s}
+.chatmenu a:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.chatmenu .wa{background:#25d366}.chatmenu .ms{background:linear-gradient(135deg,#00b2ff,#006aff 55%,#a334fa)}
+.chatmenu svg{width:24px;height:24px;fill:#fff}
+@keyframes menupop{from{opacity:0;transform:translateY(-50%) scale(.85)}}
+@media(max-width:560px){.chatmenu{left:0;top:calc(100% + 10px);transform:none;animation:none}}
